@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-11-30 at `35d2956be77e8ffe111d998db6cdaad1ccee69b6`
-(scaffold PR #176). Its `package.json.tier0Scaffold` is
-`{ "version": 51, "ref": "3ef75c0" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-11-30 at `4f705b5cbd1e2beeec1b693584a7814463b9ade0`
+(branch `feature/preview-element-select`). Its `package.json.tier0Scaffold` is
+`{ "version": 52, "ref": "ce0bf58" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -91,7 +91,16 @@ collections"; scaffold PR #175). v51 is a security update:
 `zod` `^4.6.7` (seroval locked at 1.8.2), and
 `src/components/kit/ui/file-utils.ts` refuses unsafe file URLs
 (`isSafeFileUrl`) and serves scriptable `data:` types as
-`application/octet-stream` (scaffold PR #176). v31 was an
+`application/octet-stream` (scaffold PR #176). v52 keeps SDK 0.21.0 and tags
+App JSX for Preview element picking: the `vite dev`-only plugin
+`scripts/source-locations.mjs`, registered in `vite.config.ts` before
+`tanstackStart()` and built on the new `magic-string` devDependency, writes
+`data-tier0-src="<path>:<line>:<column>"` on every JSX element of App code
+(shipped components and `src/routes/__root.tsx`
+excluded); 16 shipped components and the Shell pass
+their caller's location to the DOM with `sourceProps()` from
+`src/lib/source-location.ts`, and `scripts/source-location-build-check.mjs` in
+`post-build-verify` fails a build that carries one (scaffold `AGENTS.md`). v31 was an
 intermediate stamp inside the v32 change and never landed separately.
 
 The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an

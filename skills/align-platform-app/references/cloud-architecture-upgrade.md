@@ -13,10 +13,10 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `35d2956be77e8ffe111d998db6cdaad1ccee69b6` (scaffold PR #176), marker
-  `{ "version": 51, "ref": "3ef75c0" }`; runtime deployment not verified.
+  `4f705b5cbd1e2beeec1b693584a7814463b9ade0` (`feature/preview-element-select` until it merges), marker
+  `{ "version": 52, "ref": "ce0bf58" }`; runtime deployment not verified.
 
-| Surface | Old main / v7 | Cloud / v51 | Migration consequence |
+| Surface | Old main / v7 | Cloud / v52 | Migration consequence |
 | --- | --- | --- | --- |
 | App persistence | `src/db/**`, Drizzle and PostgreSQL | `src/data/collections.ts`, SDK data client via `@/lib/data` | Rewrite declarations and services; preserve business invariants |
 | Initialization | `bootstrapModule`, SQL table/index setup, `db:push` | One ensure of declared collections on first access | Remove SQL bootstrap and scripts; never add a parallel ensure cache |
@@ -29,7 +29,7 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 | Verification | SQL/schema contracts | Data declarations, seeds, data-layer and stream tests | Replace retired gates with the complete upstream file/hash set |
 
 The owning evidence is the two commits' `package.json`/lockfile,
-`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v51 (older sources use `gateway.ts`), `artifact.toml`, the
+`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v52 (older sources use `gateway.ts`), `artifact.toml`, the
 added/removed data files, `AGENTS.md`, and `docs/platform-integration.md`.
 Compare these at the chosen commits; do not infer a rollout from a merged source.
 
@@ -246,10 +246,10 @@ Builder grant management with the current installed SDK. Preserve existing
 grants and disabled policies; verify effective access as the App, not only
 as the management caller. SDK installation does not prove Backend rollout.
 
-## Cloud Apps At v30 → v51
+## Cloud Apps At v30 → v52
 
 Apps at v28–v29 first apply the v30 guidance and grant changes above, then
-this section; install only the v51 SDK. Bring these over together:
+this section; install only the v52 SDK. Bring these over together:
 
 - SDK (v35, v37, v43, v45, v47, v48, v50): set `@tier0/sdk-v2` to the target's exact npm version
   (`0.21.0`) and reconcile the lockfile so its entry resolves from the npm
@@ -422,11 +422,32 @@ this section; install only the v51 SDK. Bring these over together:
   reconcile the lockfile so it resolves the patched releases (seroval 1.8.2
   among them), then take `src/components/kit/ui/file-utils.ts` and its
   `tests/component-kit.test.ts` cases, merging where the App edited them.
+- Preview source locations (v52): take these together, merging where the App
+  edited them: `scripts/source-locations.mjs`; its import and the
+  `sourceLocations()` line before `tanstackStart()` in `vite.config.ts`;
+  `magic-string` in `devDependencies` with its lockfile root entry;
+  `src/lib/source-location.ts` and the `{...sourceProps(rest)}` forwarding in
+  `src/components/Shell.tsx` and in the 16 shipped components whose props do
+  not reach the DOM (`PageContainer`, `PageHeader`, `StatCard`, `EmptyState`,
+  `RiskBanner`, `Select`, `Switch`, `Segmented`, `RadioGroup`, `Avatar`,
+  `Badge`, `Empty`, `Spin`, `Tabs`, `Pagination`, `Tooltip`);
+  `scripts/source-location-build-check.mjs` and its step in
+  `scripts/post-build-verify.mjs`; `tests/source-forwarding.test.tsx` in
+  `test:components`, `tests/source-locations.test.mjs` and
+  `tests/source-locations-dev.test.mjs` with the new `test:source` script run
+  by `test`; and the locked `scripts/gate-integrity.mjs` with
+  `scripts/gate-integrity.json` (47 files). `vite.config.ts` imports the plugin
+  and the plugin imports `magic-string`: with only the `vite.config.ts` change
+  the dev server, and so the Preview, cannot load its config (nor can
+  `vite build`). Keep `{...sourceProps(rest)}` on the root element of any of
+  those components the App changes, and never write, read or style on
+  `data-tier0-src`.
 - Refresh root `AGENTS.md` (v40 adds "AI Features", v41 the aliases, v43
   `avatarUrl`, v44 the visitor reload, v45 "App Identity and Product Copy",
   v46 the unique/TTL-only `indexes` rule in "App Data", v49 the lean
-  collection rules, v50 external aliases), `docs/app-data.md`,
+  collection rules, v50 external aliases, v52 the source-locations plugin),
+  `docs/app-data.md`,
   `docs/platform-integration.md`, `docs/role-registration.md`, and from v40
   `docs/operator-ux.md`, `docs/ui-rules.md`, `docs/component-kit.md` and
-  `DESIGN.md` as the entrypoint describes, then write the v51 marker only after
+  `DESIGN.md` as the entrypoint describes, then write the v52 marker only after
   full verification.
