@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-11-24 at `858b1fc5bdc8563ed5d23a94f509be83c42ef8fb`
-(scaffold PR #169). Its `package.json.tier0Scaffold` is
-`{ "version": 47, "ref": "80a81b2" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-11-30 at `35d2956be77e8ffe111d998db6cdaad1ccee69b6`
+(scaffold PR #176). Its `package.json.tier0Scaffold` is
+`{ "version": 51, "ref": "3ef75c0" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -63,15 +63,43 @@ goes with an equality or range condition on another field (scaffold
 `AGENTS.md`, "App Data", and `docs/app-data.md`; scaffold PR #168). v47 moves to SDK 0.19.0 and changes no
 App source: the SDK's index readiness checks only unique and TTL
 declarations, it no longer caps declarations at 16 per collection, and it
-reports `INDEX_PREPARING` as a retryable platform state (scaffold PR #169). v31 was an
+reports `INDEX_PREPARING` as a retryable platform state (scaffold PR #169).
+v48 moves to SDK 0.20.0 and follows the platform text size:
+`<PlatformTextSizeSync />` (`src/lib/platform-text-size.ts`) in
+`src/routes/__root.tsx` sets `data-platform-text-size` from
+`getPlatformTextSize()` / `onPlatformTextSize()`, and `src/styles/globals.css`
+adds `--tier0-platform-text-offset` (S `-2px`, L `2px`) to the text tokens, the
+Tailwind `--text-*` sizes and the control text; kit literals become
+`calc(<size> + var(--tier0-platform-text-offset))` (scaffold
+`docs/platform-integration.md`, "Platform text size"; scaffold PR #170). v48
+also carries scaffold PR #172, merged without its own stamp:
+`tests/locale.test.tsx` accepts any supported `APP_DEFAULT_LOCALE`. v49 keeps
+collections and indexes lean: `indexes` is omitted by default, every index
+counts against the workspace's 500-index quota (a unique key 1, a
+business-field TTL 2, archived collections keep theirs, App declarations evict
+platform query indexes), and bounded child items, history and static lookups
+stay in the parent document or in code (scaffold `AGENTS.md`, "App Data", and
+`docs/app-data.md`; scaffold PR #173). v50 moves to SDK 0.21.0 and reaches
+external authorized collections by the grant's `alias`: never declared in
+`src/data/collections.ts` and never by a hard-coded `collectionId`, but through
+`data.collection({ alias, schema? })`, or `data.resolveCollectionId({ alias })`
+for `sample*` calls; an unbound alias throws `EXTERNAL_COLLECTION_UNBOUND`
+(503), and `src/lib/data/changes.ts` streams bound readable external
+collections too (scaffold `docs/app-data.md`, "External authorized
+collections"; scaffold PR #175). v51 is a security update:
+`@tanstack/react-router` `^1.170.46`, `@tanstack/react-start` `^1.169.7` and
+`zod` `^4.6.7` (seroval locked at 1.8.2), and
+`src/components/kit/ui/file-utils.ts` refuses unsafe file URLs
+(`isSafeFileUrl`) and serves scriptable `data:` types as
+`application/octet-stream` (scaffold PR #176). v31 was an
 intermediate stamp inside the v32 change and never landed separately.
 
-The dependency is `"@tier0/sdk-v2": "0.19.0"` (since v47), an
+The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of
 v32–v34, it accepts only employee visitors. Install it with npm from that spec
 and reconcile the lockfile: `resolved`
-`https://registry.npmjs.org/@tier0/sdk-v2/-/sdk-v2-0.19.0.tgz`, integrity
-`sha512-x0lVFXsdK7kI78I63bmB1PecKhKgx3oW8HlTYpEdFjdmOqVxGnuXFqzeJw85CJYOXXOnlVj1vvfdyvrfKPJdiw==`.
+`https://registry.npmjs.org/@tier0/sdk-v2/-/sdk-v2-0.21.0.tgz`, integrity
+`sha512-CmtopE0aYPp/VE7JOGNs5KIXfi01D2Ty3Py3a0c1fXM3MX9sMFWQTe1bcCbXbbN2jr5sWCtZTCiXehTfpE0Diw==`.
 It keeps SDK 0.10.1's Backend contract
 `07ef8cd30a5465a98c8e6ee0892d02360aee8761` and updates the Source/Stream
 public schema to Backend `0edf6335c76dfd442a071ee706be3a523c8ecbfb`; Stream
@@ -89,7 +117,13 @@ drops fixed read count caps with `02e63badee`, 0.17.0 adds the `$last`,
 (Tier0-sdk-v2#112); it also splits the bundled Stream Skill into
 `tier0-sdk-v2-stream-management` and `tier0-sdk-v2-stream-interactions` and adds
 `createDataClient({ onRequest })` diagnostics and `recordExplain`
-`op: "aggregate"` (Backend `b9553f824f`).
+`op: "aggregate"` (Backend `b9553f824f`). 0.20.0 adds `getPlatformTextSize()` /
+`onPlatformTextSize()` to `@tier0/sdk-v2/page-runtime`, sent by front-door page
+runtime 2.3.0 and later. 0.21.0 adds external `{ alias, schema? }` collection
+references resolved from `/uns/app/context` across `collection()`,
+`aggregate`, `queryBatch`, `transact` and `createChangeRelay`
+(`includeExternal`), `data.resolveCollectionId()` and
+`EXTERNAL_COLLECTION_UNBOUND`.
 Features that need a newer Backend are refused by older servers without a
 fallback.
 Source compatibility is not evidence of deployment or live authorization.

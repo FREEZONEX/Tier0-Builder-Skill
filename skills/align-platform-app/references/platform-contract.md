@@ -35,6 +35,8 @@ Required target invariants:
   still call `useVisitorSync()` from v44; without it role changes silently stop
   reaching the page. From v45 it also wraps `<Outlet />` and `<Toaster />` in
   the one `LocaleProvider`; without it the App stays in `APP_DEFAULT_LOCALE`.
+  From v48 it also mounts `<PlatformTextSizeSync />` once; without it the App
+  ignores the platform text size.
 - Keep `/api/health` and `/api/manifest` route behavior intact.
 - Do not edit generated `src/routeTree.gen.ts` directly.
 - Do not add Next.js framework patterns.
@@ -60,8 +62,8 @@ Required target invariants:
 
 ## SDK Upgrades
 
-From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.19.0`
-at v47). Copy that dependency spec and reconcile the authoritative lockfile
+From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.21.0`
+at v51). Copy that dependency spec and reconcile the authoritative lockfile
 while preserving business dependencies, so the SDK entry resolves from
 registry.npmjs.org. Copy a template lockfile only for an otherwise matching
 graph. Verify lockfile integrity and installed package version separately.
@@ -119,8 +121,12 @@ Do not request an Owner/Admin role or repeat confirmation solely because this is
 Builder; clarify ambiguous targets or access outside the requested task.
 Backend authorization still applies. Never use an App runtime key to manage
 grants or bypass a 403 by changing credentials or copying collections.
-App code uses `data.collection({ collectionId })`
-for a granted external collection. A grant or removal applies on the next
+From v50 App code reaches a granted external collection by the grant's stable
+`alias` (unique per App, case-insensitive, never an owned collection's alias):
+`data.collection({ alias, schema? })`, or `data.resolveCollectionId({ alias })`
+for `sample*` calls. Never declare it in `src/data/collections.ts` or hard-code
+its `collectionId`; an unbound alias throws `EXTERNAL_COLLECTION_UNBOUND` (503).
+A grant or removal applies on the next
 request, without republishing. App-level grants are separate from service-level
 permissions for the current visitor.
 
@@ -584,7 +590,10 @@ authoritative; read them before changing data. The essentials for alignment:
   already declares are accepted as hints (`indexStatus` reports them
   `managedBy: "platform"` and `ready`; unique and TTL entries are
   `managedBy: "app"`). A workspace holds at most 500 indexes in total, with no
-  per-collection or per-App index limit. To see why a query is slow, read the
+  per-collection or per-App index limit. From v49 omit `indexes` by default:
+  each unique key counts 1 and a business-field TTL 2 against that quota,
+  archived collections keep theirs and App declarations evict platform query
+  indexes, so prefer a natural `_id` to a redundant unique index. To see why a query is slow, read the
   collection's `slowShapes` in `/uns/app/context` (next to the platform's
   `autoIndexes`) and change the query code instead of adding indexes.
   `$contains` cannot use an index; combine it with an equality or range
