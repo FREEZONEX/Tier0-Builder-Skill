@@ -13,7 +13,7 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `4f705b5cbd1e2beeec1b693584a7814463b9ade0` (`feature/preview-element-select` until it merges), marker
+  `60a40973401e9e0e8f479bd98af5d6ffc43a75b9`, marker
   `{ "version": 52, "ref": "ce0bf58" }`; runtime deployment not verified.
 
 | Surface | Old main / v7 | Cloud / v52 | Migration consequence |
@@ -422,8 +422,9 @@ this section; install only the v52 SDK. Bring these over together:
   reconcile the lockfile so it resolves the patched releases (seroval 1.8.2
   among them), then take `src/components/kit/ui/file-utils.ts` and its
   `tests/component-kit.test.ts` cases, merging where the App edited them.
-- Preview source locations (v52): take these together, merging where the App
-  edited them: `scripts/source-locations.mjs`; its import and the
+- Preview source locations (v52, scaffold PR #177): take these together,
+  merging where the App edited them: `scripts/source-locations.mjs`; its
+  import and the
   `sourceLocations()` line before `tanstackStart()` in `vite.config.ts`;
   `magic-string` in `devDependencies` with its lockfile root entry;
   `src/lib/source-location.ts` and the `{...sourceProps(rest)}` forwarding in

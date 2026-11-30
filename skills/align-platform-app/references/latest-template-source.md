@@ -4,8 +4,8 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-11-30 at `4f705b5cbd1e2beeec1b693584a7814463b9ade0`
-(branch `feature/preview-element-select`). Its `package.json.tier0Scaffold` is
+Inspected on 2026-11-30 at `60a40973401e9e0e8f479bd98af5d6ffc43a75b9`
+(scaffold PR #177). Its `package.json.tier0Scaffold` is
 `{ "version": 52, "ref": "ce0bf58" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
@@ -100,8 +100,9 @@ App JSX for Preview element picking: the `vite dev`-only plugin
 excluded); 16 shipped components and the Shell pass
 their caller's location to the DOM with `sourceProps()` from
 `src/lib/source-location.ts`, and `scripts/source-location-build-check.mjs` in
-`post-build-verify` fails a build that carries one (scaffold `AGENTS.md`). v31 was an
-intermediate stamp inside the v32 change and never landed separately.
+`post-build-verify` fails a build that carries one (scaffold `AGENTS.md`;
+scaffold PR #177). v31 was an intermediate stamp inside the v32 change and
+never landed separately.
 
 The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of
