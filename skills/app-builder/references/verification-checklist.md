@@ -63,6 +63,8 @@ Use this before reporting a generated app or substantial change as complete.
   remain readable.
 - No overlapping text, clipped controls, broken status wrapping, or page-level
   horizontal overflow.
+- A change requested on a preview element attachment (`kind` `element`) edits
+  only the element it points to and what the user asked for there.
 
 ## Code And Runtime
 
