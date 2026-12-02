@@ -92,7 +92,7 @@ If the target scaffold lacks this component, report the compatibility gap and
 follow the authorized alignment scope rather than inventing the import.
 
 Print and show attachments as the target scaffold's `docs/component-kit.md`
-(打印与附件) and `docs/platform-integration.md` (Attachments) describe (v54
+(打印与附件) and `docs/platform-integration.md` (Attachments) describe (v55
 and later).
 
 Give each primary page a clear main work area through position, size,
@@ -201,11 +201,12 @@ claim that publishing will repair a preview integration failure.
 
 Read `node_modules/@tier0/sdk-v2/skills/tier0-sdk-v2/SKILL.md` and the
 relevant nested domain Skill; use the selected scaffold's installed SDK.
-The current pin is recorded once in align-platform-app's
-[latest-template-source.md](../align-platform-app/references/latest-template-source.md);
-ordinary feature work does not upgrade it.
-An older App needing new contracts first uses the authorized alignment scope;
-do not install the new SDK alone or mark a partial repair fully aligned.
+The scaffold's default is recorded once in align-platform-app's
+[latest-template-source.md](../align-platform-app/references/latest-template-source.md).
+Keep or upgrade it as the App's `AGENTS.md` and `docs/platform-integration.md`
+("Tier0 SDK") describe (v54 and later); an older App, or one whose code
+still uses removed SDK APIs, needing new contracts first uses the authorized
+alignment scope. Do not mark a partial repair fully aligned.
 
 The platform injects the App's key into its server process; SDK helpers use it.
 App code does not read/log/return it or expose it to the browser. Identity is

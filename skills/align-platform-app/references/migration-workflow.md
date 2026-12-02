@@ -80,7 +80,7 @@ Write a short migration map when the source is non-trivial:
   ephemeral state category
 - source asset path -> target asset path
 - source print view -> `PrintSheet` or `PrintDialog`; source attachment list
-  -> `AttachmentUpload readOnly` over an App file route (v54;
+  -> `AttachmentUpload readOnly` over an App file route (v55;
   `platform-contract.md`, App Identity And Design Contract)
 - source App name/icon -> `app-chrome` identity and platform metadata
 - source languages -> `APP_SUPPORTED_LOCALES` (adding any the target lacks),

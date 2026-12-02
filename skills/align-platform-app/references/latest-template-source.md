@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-12-02 at `4fb9630fc59983450c3e5e3135bd56c61d7e72fe`
+Inspected on 2026-12-02 at `116210cbb7d061ddb71b7d35afad6ed8e28a3d9c`
 (branch `feature/scaffold-print-attachment`). Its `package.json.tier0Scaffold` is
-`{ "version": 54, "ref": "de36d17" }`. Since v30 (`5d1fc93`), v32 accepts
+`{ "version": 55, "ref": "PENDING" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -107,18 +107,25 @@ copies at the top level of the lockfile as dev-only, `npm prune --omit=dev`
 removed them, and the deployed server exited with `ERR_MODULE_NOT_FOUND`
 before `/api/health` answered; the lockfile now hoists the versions
 `@tanstack/react-router` / `@tanstack/react-start` pin as production entries
-(scaffold PR #178). v54 keeps SDK 0.21.0 and adds `PrintSheet`
-(`src/components/kit/ui/print-sheet.tsx`, exported from the kit index): the
+(scaffold PR #178). v54 changes guidance only: `AGENTS.md` and
+`docs/platform-integration.md` ("Tier0 SDK") keep `0.21.0` as the default
+and let Builder upgrade `@tier0/sdk-v2` to a newer compatible release when a
+feature, fix or alignment needs it, without a full scaffold alignment first,
+unless the user asks to keep a version (scaffold PR #179). v55 keeps SDK
+0.21.0 and adds `PrintSheet` (`src/components/kit/ui/print-sheet.tsx`,
+imported by path and kept out of the kit barrels so `qrcode` stays out of
+other pages' bundles): the
 print rules that lived inside `PrintDialog` (A4, 12 mm margins, one page per
 record, nothing of the surrounding page) and its `LABEL` / `CARD` layouts,
-with no print-template service; `PrintDialog` now renders through it, and QR
+with no print-template service; `PrintDialog` loads it lazily and renders
+through it, and QR
 codes are drawn while rendering from `qrcode`'s synchronous `create()`.
 `AGENTS.md`, `docs/component-kit.md` (打印与附件) and
 `docs/platform-integration.md` (Attachments) make it the only way to print
 and make `AttachmentUpload readOnly`, fed by one App file route that checks
 the App role, the way to show attachments; `tests/print-sheet.test.tsx` runs
-in `test:components` (uns-swe#1023). v31 was an intermediate stamp inside the v32 change and
-never landed separately.
+in `test:components` (uns-swe#1023). v31 was an intermediate stamp inside the
+v32 change and never landed separately.
 
 The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of

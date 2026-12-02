@@ -13,10 +13,10 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `4fb9630fc59983450c3e5e3135bd56c61d7e72fe` (`feature/scaffold-print-attachment` until it merges), marker
-  `{ "version": 54, "ref": "de36d17" }`; runtime deployment not verified.
+  `116210cbb7d061ddb71b7d35afad6ed8e28a3d9c` (`feature/scaffold-print-attachment` until it merges), marker
+  `{ "version": 55, "ref": "PENDING" }`; runtime deployment not verified.
 
-| Surface | Old main / v7 | Cloud / v54 | Migration consequence |
+| Surface | Old main / v7 | Cloud / v55 | Migration consequence |
 | --- | --- | --- | --- |
 | App persistence | `src/db/**`, Drizzle and PostgreSQL | `src/data/collections.ts`, SDK data client via `@/lib/data` | Rewrite declarations and services; preserve business invariants |
 | Initialization | `bootstrapModule`, SQL table/index setup, `db:push` | One ensure of declared collections on first access | Remove SQL bootstrap and scripts; never add a parallel ensure cache |
@@ -29,7 +29,7 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 | Verification | SQL/schema contracts | Data declarations, seeds, data-layer and stream tests | Replace retired gates with the complete upstream file/hash set |
 
 The owning evidence is the two commits' `package.json`/lockfile,
-`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v54 (older sources use `gateway.ts`), `artifact.toml`, the
+`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v55 (older sources use `gateway.ts`), `artifact.toml`, the
 added/removed data files, `AGENTS.md`, and `docs/platform-integration.md`.
 Compare these at the chosen commits; do not infer a rollout from a merged source.
 
@@ -246,13 +246,14 @@ Builder grant management with the current installed SDK. Preserve existing
 grants and disabled policies; verify effective access as the App, not only
 as the management caller. SDK installation does not prove Backend rollout.
 
-## Cloud Apps At v30 → v54
+## Cloud Apps At v30 → v55
 
 Apps at v28–v29 first apply the v30 guidance and grant changes above, then
-this section; install only the v54 SDK. Bring these over together:
+this section; install only the v55 SDK. Bring these over together:
 
 - SDK (v35, v37, v43, v45, v47, v48, v50): set `@tier0/sdk-v2` to the target's exact npm version
-  (`0.21.0`) and reconcile the lockfile so its entry resolves from the npm
+  (`0.21.0`; keep a newer one the App already declares) and reconcile the
+  lockfile so its entry resolves from the npm
   registry. Delete old `vendor/tier0-sdk-v2-*.tgz` archives, including the
   v32–v34 `0.10.1-aenv.13` build, and `vendor/` itself when nothing else uses
   it. Check the lockfile entry against
@@ -453,10 +454,14 @@ this section; install only the v54 SDK. Bring these over together:
   with `ERR_MODULE_NOT_FOUND` before `/api/health` answers; verify with
   `npm ci && npm run build && npm prune --omit=dev`, then `node server.mjs`
   and `/api/health`.
-- Print and attachments (v54): take the target's new
-  `src/components/kit/ui/print-sheet.tsx` with its export in
-  `src/components/kit/ui/index.ts`, `src/components/kit/meta/print-dialog.tsx`
-  (now rendered through `PrintSheet`), `src/lib/component-kit/qrcode.d.ts`
+- On-demand SDK upgrades (v54, scaffold PR #179): guidance only (`AGENTS.md`
+  and `docs/platform-integration.md`, "Tier0 SDK"); no source changes. Take
+  them with the docs refresh below; the version this alignment writes follows
+  [SDK Upgrades](platform-contract.md#sdk-upgrades).
+- Print and attachments (v55): take the target's new
+  `src/components/kit/ui/print-sheet.tsx` (imported by path, not re-exported
+  from a kit barrel), `src/components/kit/meta/print-dialog.tsx` (now loading
+  `PrintSheet` lazily), `src/lib/component-kit/qrcode.d.ts`
   and `tests/print-sheet.test.tsx` with its `test:components` entry, merging
   where the App edited them. Then move the App's own print and attachment
   code onto them as
@@ -471,10 +476,10 @@ this section; install only the v54 SDK. Bring these over together:
 - Refresh root `AGENTS.md` (v40 adds "AI Features", v41 the aliases, v43
   `avatarUrl`, v44 the visitor reload, v45 "App Identity and Product Copy",
   v46 the unique/TTL-only `indexes` rule in "App Data", v49 the lean
-  collection rules, v50 external aliases, v52 the source-locations plugin, v54 printing and
-  attachments),
+  collection rules, v50 external aliases, v52 the source-locations plugin,
+  v54 on-demand SDK upgrades, v55 printing and attachments),
   `docs/app-data.md`,
   `docs/platform-integration.md`, `docs/role-registration.md`, and from v40
   `docs/operator-ux.md`, `docs/ui-rules.md`, `docs/component-kit.md` and
-  `DESIGN.md` as the entrypoint describes, then write the v54 marker only after
+  `DESIGN.md` as the entrypoint describes, then write the v55 marker only after
   full verification.
