@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-11-30 at `60a40973401e9e0e8f479bd98af5d6ffc43a75b9`
-(scaffold PR #177). Its `package.json.tier0Scaffold` is
-`{ "version": 52, "ref": "ce0bf58" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-12-02 at `eaf835fadd3aa257d9c2475c0f52ba6e10860cba`
+(scaffold PR #178). Its `package.json.tier0Scaffold` is
+`{ "version": 53, "ref": "0dfc470" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -101,7 +101,13 @@ excluded); 16 shipped components and the Shell pass
 their caller's location to the DOM with `sourceProps()` from
 `src/lib/source-location.ts`, and `scripts/source-location-build-check.mjs` in
 `post-build-verify` fails a build that carries one (scaffold `AGENTS.md`;
-scaffold PR #177). v31 was an intermediate stamp inside the v32 change and
+scaffold PR #177). v53 drops the unused `@tanstack/router-plugin`
+devDependency: it pinned older `@tanstack/router-core` and `@tanstack/history`
+copies at the top level of the lockfile as dev-only, `npm prune --omit=dev`
+removed them, and the deployed server exited with `ERR_MODULE_NOT_FOUND`
+before `/api/health` answered; the lockfile now hoists the versions
+`@tanstack/react-router` / `@tanstack/react-start` pin as production entries
+(scaffold PR #178). v31 was an intermediate stamp inside the v32 change and
 never landed separately.
 
 The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
