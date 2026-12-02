@@ -60,10 +60,11 @@ Fix sequence:
    target scaffold versions. Resolve, replace, or isolate the incompatible
    package; do not hide the conflict with force or legacy-peer flags.
 4. For an unavailable or missing package, verify the intended package name and
-   published version before editing the manifest. Copy the exact
-   `@tier0/sdk-v2` version the scaffold pins; replace an old `file:vendor/...`
-   spec whose archive is missing with it instead of restoring the archive. Do
-   not change it to a GitHub reference or another version.
+   published version before editing the manifest. Keep the exact npm
+   `@tier0/sdk-v2` release the App declares; replace an old `file:vendor/...`
+   spec whose archive is missing with the scaffold's exact npm version instead
+   of restoring the archive. Do not change it to a GitHub reference or guess
+   another version to get the install through.
 5. Regenerate the authoritative lockfile only in a controlled, unmanaged install
    step, then verify an exact install from it.
 6. Restart preview once after the dependency graph resolves so Vite can rebuild

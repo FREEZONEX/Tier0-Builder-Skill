@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-11-30 at `60a40973401e9e0e8f479bd98af5d6ffc43a75b9`
-(scaffold PR #177). Its `package.json.tier0Scaffold` is
-`{ "version": 52, "ref": "ce0bf58" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-12-02 at `091c586c93aecbddab46fd152a6106bb45b7258d`
+(scaffold PR #180). Its `package.json.tier0Scaffold` is
+`{ "version": 55, "ref": "6839928" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -101,8 +101,31 @@ excluded); 16 shipped components and the Shell pass
 their caller's location to the DOM with `sourceProps()` from
 `src/lib/source-location.ts`, and `scripts/source-location-build-check.mjs` in
 `post-build-verify` fails a build that carries one (scaffold `AGENTS.md`;
-scaffold PR #177). v31 was an intermediate stamp inside the v32 change and
-never landed separately.
+scaffold PR #177). v53 drops the unused `@tanstack/router-plugin`
+devDependency: it pinned older `@tanstack/router-core` and `@tanstack/history`
+copies at the top level of the lockfile as dev-only, `npm prune --omit=dev`
+removed them, and the deployed server exited with `ERR_MODULE_NOT_FOUND`
+before `/api/health` answered; the lockfile now hoists the versions
+`@tanstack/react-router` / `@tanstack/react-start` pin as production entries
+(scaffold PR #178). v54 changes guidance only: `AGENTS.md` and
+`docs/platform-integration.md` ("Tier0 SDK") keep `0.21.0` as the default
+and let Builder upgrade `@tier0/sdk-v2` to a newer compatible release when a
+feature, fix or alignment needs it, without a full scaffold alignment first,
+unless the user asks to keep a version (scaffold PR #179). v55 keeps SDK
+0.21.0 and adds `PrintSheet` (`src/components/kit/ui/print-sheet.tsx`,
+imported by path and kept out of the kit barrels so `qrcode` stays out of
+other pages' bundles): the
+print rules that lived inside `PrintDialog` (A4, 12 mm margins, one page per
+record, nothing of the surrounding page) and its `LABEL` / `CARD` layouts,
+with no print-template service; `PrintDialog` loads it lazily and renders
+through it, and QR
+codes are drawn while rendering from `qrcode`'s synchronous `create()`.
+`AGENTS.md`, `docs/component-kit.md` (打印与附件) and
+`docs/platform-integration.md` (Attachments) make it the only way to print
+and make `AttachmentUpload readOnly`, fed by one App file route that checks
+the App role, the way to show attachments; `tests/print-sheet.test.tsx` runs
+in `test:components` (uns-swe#1023; scaffold PR #180). v31 was an
+intermediate stamp inside the v32 change and never landed separately.
 
 The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of

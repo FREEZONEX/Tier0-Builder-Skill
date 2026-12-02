@@ -53,9 +53,9 @@ Required target invariants:
 - Do not expose platform-provided API keys, hosts, tokens, or MQTT credentials
   through user-editable forms.
 - Keep Node `>=22.12.0` and the latest template script and verification contract.
-- Keep the `@tier0/sdk-v2` version and loading contract from the freshly
-  inspected template, and access it through server-side lazy helpers rather than
-  SSR/page-startup imports. App records go through the scaffold data layer.
+- Keep the `@tier0/sdk-v2` loading contract from the freshly inspected
+  template (version as in [SDK Upgrades](#sdk-upgrades)), and access it
+  through server-side lazy helpers rather than SSR/page-startup imports. App records go through the scaffold data layer.
 - Keep `.agents/skills/` free of vendored Skill content. Platform Builder
   guidance is selected and injected by the App Builder orchestrator.
 - `package.json` top-level `tier0Scaffold` (`{ "version", "ref" }`) is
@@ -66,13 +66,16 @@ Required target invariants:
 ## SDK Upgrades
 
 From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.21.0`
-at v52). Copy that dependency spec and reconcile the authoritative lockfile
+at v55). Copy that dependency spec and reconcile the authoritative lockfile
 while preserving business dependencies, so the SDK entry resolves from
 registry.npmjs.org. Copy a template lockfile only for an otherwise matching
 graph. Verify lockfile integrity and installed package version separately.
 Delete an old local SDK archive (`vendor/tier0-sdk-v2-*.tgz`) with its `file:`
 spec, and `vendor/` itself when nothing else uses it. Honor a user-pinned
-target.
+target. From v54 the scaffold's `AGENTS.md` and `docs/platform-integration.md`
+("Tier0 SDK") let an App upgrade the SDK on its own when a feature or fix
+needs it; never downgrade an App that already declares a newer exact release
+than the target, and keep a version the user asked to keep.
 
 Pre-v27 Apps need the coordinated visitor, data, change-relay and credential
 migration in [cloud-architecture-upgrade.md](cloud-architecture-upgrade.md#cloud-apps-before-v27).
@@ -426,6 +429,15 @@ button, badge, card, page-header, filter, risk, empty-state, stat, form—includ
 `FileUpload`—overlay, table, and async-state primitives where the scaffold
 provides them. Do not fork token values or hand-roll equivalent primitives in
 migrated routes.
+
+From v55, print and show attachments as the target's `docs/component-kit.md`
+(打印与附件) and `docs/platform-integration.md` (Attachments) describe: print
+through `PrintSheet`, or `PrintDialog` for template printing, with no print
+CSS of the App's own; show attachments with `AttachmentUpload readOnly`, each
+file's `url` one App route that checks the visitor's App role for the owning
+record and streams the file with `client.files`. Remove File Storage paths and
+signed URLs from the browser, and keep unlink or delete actions outside the
+list, shown by permission.
 
 When frontend alignment touches forms, required titles use `FieldGroup required`
 or `FieldLabel required` with plain text: one red asterisk on the right. Keep
