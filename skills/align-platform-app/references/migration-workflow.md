@@ -43,6 +43,9 @@ Inspect these source areas before editing target code:
 - Data layer: schema files, migrations, seed data, local JSON stores, browser
   storage reliance, and backend persistence assumptions.
 - Assets: public paths, imported images, fonts, CSS resets, CDN references.
+- Print and attachments: `window.print()` callers, `@media print` / `@page`
+  rules and print-only markup; attachment lists, file download links, and any
+  File Storage path or signed URL that reaches the browser.
 - App identity/design: product name, languages, in-App icon, platform App metadata,
   default scaffold copy, design tokens, shared UI/form/table/data primitives.
 - Environment: `.env*`, `import.meta.env`, `process.env`, hard-coded hosts.
@@ -76,6 +79,9 @@ Write a short migration map when the source is non-trivial:
 - source local/mock data -> collection cutover or an explicitly retained
   ephemeral state category
 - source asset path -> target asset path
+- source print view -> `PrintSheet` or `PrintDialog`; source attachment list
+  -> `AttachmentUpload readOnly` over an App file route (v54;
+  `platform-contract.md`, App Identity And Design Contract)
 - source App name/icon -> `app-chrome` identity and platform metadata
 - source languages -> `APP_SUPPORTED_LOCALES` (adding any the target lacks),
   the language it shows first -> `APP_DEFAULT_LOCALE`, its message catalogs and

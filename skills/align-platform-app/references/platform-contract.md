@@ -66,7 +66,7 @@ Required target invariants:
 ## SDK Upgrades
 
 From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.21.0`
-at v53). Copy that dependency spec and reconcile the authoritative lockfile
+at v54). Copy that dependency spec and reconcile the authoritative lockfile
 while preserving business dependencies, so the SDK entry resolves from
 registry.npmjs.org. Copy a template lockfile only for an otherwise matching
 graph. Verify lockfile integrity and installed package version separately.
@@ -426,6 +426,15 @@ button, badge, card, page-header, filter, risk, empty-state, stat, form—includ
 `FileUpload`—overlay, table, and async-state primitives where the scaffold
 provides them. Do not fork token values or hand-roll equivalent primitives in
 migrated routes.
+
+From v54, print and show attachments as the target's `docs/component-kit.md`
+(打印与附件) and `docs/platform-integration.md` (Attachments) describe: print
+through `PrintSheet`, or `PrintDialog` for template printing, with no print
+CSS of the App's own; show attachments with `AttachmentUpload readOnly`, each
+file's `url` one App route that checks the visitor's App role for the owning
+record and streams the file with `client.files`. Remove File Storage paths and
+signed URLs from the browser, and keep unlink or delete actions outside the
+list, shown by permission.
 
 When frontend alignment touches forms, required titles use `FieldGroup required`
 or `FieldLabel required` with plain text: one red asterisk on the right. Keep

@@ -91,6 +91,10 @@ or embedded detail table) can justify another composition; record the reason.
 If the target scaffold lacks this component, report the compatibility gap and
 follow the authorized alignment scope rather than inventing the import.
 
+Print and show attachments as the target scaffold's `docs/component-kit.md`
+(打印与附件) and `docs/platform-integration.md` (Attachments) describe (v54
+and later).
+
 Give each primary page a clear main work area through position, size,
 typography, spacing, and density. Avoid meaningless equal-weight card grids;
 plain sections and dividers can establish hierarchy. Use existing selected and
