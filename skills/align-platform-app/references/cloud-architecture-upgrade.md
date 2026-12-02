@@ -13,8 +13,8 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `116210cbb7d061ddb71b7d35afad6ed8e28a3d9c` (`feature/scaffold-print-attachment` until it merges), marker
-  `{ "version": 55, "ref": "PENDING" }`; runtime deployment not verified.
+  `091c586c93aecbddab46fd152a6106bb45b7258d`, marker
+  `{ "version": 55, "ref": "6839928" }`; runtime deployment not verified.
 
 | Surface | Old main / v7 | Cloud / v55 | Migration consequence |
 | --- | --- | --- | --- |
@@ -458,7 +458,7 @@ this section; install only the v55 SDK. Bring these over together:
   and `docs/platform-integration.md`, "Tier0 SDK"); no source changes. Take
   them with the docs refresh below; the version this alignment writes follows
   [SDK Upgrades](platform-contract.md#sdk-upgrades).
-- Print and attachments (v55): take the target's new
+- Print and attachments (v55, scaffold PR #180): take the target's new
   `src/components/kit/ui/print-sheet.tsx` (imported by path, not re-exported
   from a kit barrel), `src/components/kit/meta/print-dialog.tsx` (now loading
   `PrintSheet` lazily), `src/lib/component-kit/qrcode.d.ts`

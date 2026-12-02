@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-12-02 at `116210cbb7d061ddb71b7d35afad6ed8e28a3d9c`
-(branch `feature/scaffold-print-attachment`). Its `package.json.tier0Scaffold` is
-`{ "version": 55, "ref": "PENDING" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-12-02 at `091c586c93aecbddab46fd152a6106bb45b7258d`
+(scaffold PR #180). Its `package.json.tier0Scaffold` is
+`{ "version": 55, "ref": "6839928" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -124,8 +124,8 @@ codes are drawn while rendering from `qrcode`'s synchronous `create()`.
 `docs/platform-integration.md` (Attachments) make it the only way to print
 and make `AttachmentUpload readOnly`, fed by one App file route that checks
 the App role, the way to show attachments; `tests/print-sheet.test.tsx` runs
-in `test:components` (uns-swe#1023). v31 was an intermediate stamp inside the
-v32 change and never landed separately.
+in `test:components` (uns-swe#1023; scaffold PR #180). v31 was an
+intermediate stamp inside the v32 change and never landed separately.
 
 The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of
