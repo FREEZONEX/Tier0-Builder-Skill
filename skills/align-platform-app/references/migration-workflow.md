@@ -64,7 +64,8 @@ whether it is durable business data, session/UI preference, cache/derived state,
 or seed/test data. Load `local-state-to-collections.md` when any production CRUD
 is local or mocked.
 
-Write a short migration map when the source is non-trivial:
+For a non-trivial source, outline the migration map in the session during
+read-only inventory:
 
 - source route -> target route file, layout posture, and nesting mode: parent
   outlet plus `.index.tsx`/`.$param.tsx`, intentional master-detail outlet, or
@@ -118,7 +119,8 @@ storage cutover as full domain migration.
 
 ## 3. Migration Order
 
-Prefer this sequence:
+Before step 1, complete the [first App edit and readback](../SKILL.md#first-app-edit-in-a-full-alignment-or-migration).
+For the remaining work, prefer this sequence:
 
 1. Stabilize the platform shell and build/runtime contract.
 2. Read current `DESIGN.md`; bring in assets, global styles, and source
@@ -238,7 +240,7 @@ For each migrated route, verify:
   impersonation entry. Custom logout helpers, App-local auth sessions,
   logout/select-role endpoints, and Gateway Cookie writes are removed.
 
-For the whole app, verify:
+For the whole app, verify the contracts applicable to the pinned target and migration scope:
 
 - The current normal build command and complete post-build verifier pass.
   Migration-introduced and runtime-risk failures block completion; genuine
@@ -296,20 +298,13 @@ For the whole app, verify:
 - `artifact.toml` uses canonical literal argv; shell behavior is explicit.
 - With a preview local URL, `smoke:routes` covers `/` and changed key routes.
 - No platform-managed Skill content is vendored under `.agents/skills/`.
-- Root `AGENTS.md` is the target scaffold's file plus `## App-Specific Rules`
-  holding every App-owned section of the old file, edited sentence by sentence
-  as SKILL.md describes. When the old file had App-owned sections, that heading
-  exists and is not empty; no retired data, runtime or auth guidance remains.
-- The report lists each App-Specific Rules sentence deleted or rewritten, with
-  why.
-- Last, and only when every item above passes: `package.json` top-level
-  `tier0Scaffold` equals the object in the inspected scaffold commit's
-  `package.json` (`version` integer and `ref` hex copied as-is). If the scaffold
-  has no such field, it stays absent here and the report says so. It is never
-  written for a partial, blocked, or non-scaffold alignment.
+- Recheck the active root guidance and the original App-owned rules using the
+  [completion criteria](../SKILL.md#completion). After all required checks pass,
+  copy and read back the pinned target marker as described there.
 
-Run persistence acceptance through real HTTP requests against the running app,
-not direct service calls or an in-memory test substitute:
+For affected persistence, use a running App and authorized isolated records for
+the following HTTP checks. When writes are unavailable, run independent read
+and failure checks and report the missing evidence for the affected contract.
 
 1. Generate a unique marker and create one record through the public HTTP API.
 2. Read it through HTTP and verify its persisted fields and identifier.
