@@ -55,6 +55,8 @@ the old deployment and database untouched, and follow
 [first-ensure-and-runtime-blockers.md](first-ensure-and-runtime-blockers.md)
 for initialization and blocked runtime checks.
 
+After the [first App edit and readback](../SKILL.md#first-app-edit-in-a-full-alignment-or-migration):
+
 1. Map each service's tables, SQL queries, constraints, triggers/defaults,
    transactions, scheduled writes and API response types to its business
    operation. Keep external systems of record outside this conversion unless
@@ -73,7 +75,12 @@ for initialization and blocked runtime checks.
    database env usage. Move valid date/reference seed usage to
    `src/data/seed-utils.ts`. Inspect imports before removal; preserve unrelated
    business logic in customized files. Reconcile old SQL gate removal as part
-   of the target's complete gate set.
+   of the target's complete gate set. For each retiring SQL test, separate
+   SQL-only setup/assertions from the business outcomes it checked. Map those
+   outcomes to runnable replacement tests and run them (for example, a normal
+   edit recalculates while a package import skips recalculation). Record any
+   uncovered behavior and its effect on acceptance. Archived tests supply
+   historical reference only.
 5. Scan active source, runtime config, tests, dependency files and root
    `AGENTS.md` for old imports and database commands. Historical documentation
    may describe the old architecture; it must not remain active runtime
@@ -155,9 +162,10 @@ SDK spec/lockfile and complete gate set; apps with the dual-package
 Stream candidate consolidate to the target's `@tier0/sdk-v2`. Apply
 [Unified SDK migration](platform-contract.md#unified-sdk-and-stream-migration)
 for removing browser platform calls, retired Controls, request/message semantics
-and scope checks. Apply the pre-v27 migration below as one coordinated change. Refresh root AGENTS.md and its referenced docs while retaining App-owned
-rules as described in the entrypoint. UI guidance and role-count advisories do
-not authorize a redesign or role consolidation.
+and scope checks. Apply the pre-v27 migration below as one coordinated change.
+After the root guidance is in place, reconcile the docs it references.
+UI guidance and role-count advisories do not authorize a redesign or role
+consolidation.
 
 ### Cloud Apps Before v27
 
@@ -473,11 +481,11 @@ this section; install only the v55 SDK. Bring these over together:
   `PrintDialog` where the App prints by template, and its print CSS goes; a
   hand-written attachment list becomes `AttachmentUpload readOnly` over one
   App file route.
-- Refresh root `AGENTS.md` (v40 adds "AI Features", v41 the aliases, v43
+- Use the root guidance installed at the start (v40 adds "AI Features", v41 the aliases, v43
   `avatarUrl`, v44 the visitor reload, v45 "App Identity and Product Copy",
   v46 the unique/TTL-only `indexes` rule in "App Data", v49 the lean
   collection rules, v50 external aliases, v52 the source-locations plugin,
-  v54 on-demand SDK upgrades, v55 printing and attachments),
+  v54 on-demand SDK upgrades, v55 printing and attachments). Refresh
   `docs/app-data.md`,
   `docs/platform-integration.md`, `docs/role-registration.md`, and from v40
   `docs/operator-ux.md`, `docs/ui-rules.md`, `docs/component-kit.md` and

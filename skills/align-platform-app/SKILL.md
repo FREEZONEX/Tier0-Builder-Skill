@@ -78,13 +78,14 @@ writing the marker. An explicit import/migration request still proceeds.
 - **Review only:** inspect and report evidence and proposed changes without
   modifying the app or registering platform metadata.
 
-Honor already-authorized updates without repeatedly asking for permission.
-If a needed choice changes business behavior, loses existing data, broadens
-access, or expands the requested scope, identify the concrete decision and
-continue independent work while awaiting it. Records left untouched in the
-original app or environment are not lost and need no decision. Never silently
-consolidate source roles, or delete or reset existing records, to make a gate
-pass.
+When asked to continue until alignment is complete, take the next authorized
+step after each progress update. Ask only for a missing input, permission or
+business decision that actually blocks the work, such as a change to business
+behavior, existing records, access or scope. Continue independent steps while
+waiting. If the session must end, record the next executable action, its
+evidence and any dependency so the next session can resume under the same
+authorization. Leaving records in the original environment needs no decision.
+Never silently consolidate roles, delete records or reset them to pass a gate.
 
 ## Establish The Baseline
 
@@ -102,6 +103,31 @@ Skills are injected by the orchestrator and must not be vendored into the App.
 When implementation, docs, and locked tests disagree, trace actual behavior and
 record the conflict. Do not grant extra access, delete business behavior, or
 weaken a gate to reconcile contradictory guidance.
+
+## First App Edit In A Full Alignment Or Migration
+
+Keep the initial inventory read-only. Name the contracts that must pass for the
+selected target and scope, and how to verify each changed behavior. Keep a
+recoverable copy of the original root `AGENTS.md`, including uncommitted App
+edits, in existing history or outside the App. Compare it with the source
+scaffold at its known base. Look for App-owned additions *inside* inherited
+sections as well as separate sections. If the base is unknown, use the target,
+App code and tests to identify business rules before replacing the file.
+
+The **first write to the App** replaces root `AGENTS.md` in one edit, or creates
+it if absent. Start with one verbatim copy of the pinned target file. Read
+each App-owned section sentence by sentence. Put its surviving rules under a
+single `## App-Specific Rules` heading, retaining their wording and grouping.
+Preserve roles, permissions, formulas, precision, lifecycle, copy and other
+business requirements. Rewrite only the obsolete mechanism in a mixed rule
+(e.g. preserve price precision when retiring its SQL trigger). Drop retired
+platform commands. Never concatenate old and new files in either order.
+
+Re-read the resulting file before touching code, dependencies or build config.
+On resume, check the on-disk file against the same target and saved business
+rules. Reuse it if correct, otherwise reconcile it before further edits. If
+already correct on entry, no rewrite is needed. Review-only and scoped repairs
+keep their original scope.
 
 ## Initialization, Blockers, and Historical Data
 
@@ -242,17 +268,6 @@ acceptance pending/passed" separately.
   and an identical `public/app-icon.png`, plus root `cover.png` when registering
   a cover. Register root paths only; report local files and remote metadata sync
   separately. Sizes, dimensions, and identity details live in the reference.
-- Root `AGENTS.md` is scaffold-inherited guidance that every later session
-  reads, not historical documentation. A full alignment or migration replaces
-  it with the target scaffold's `AGENTS.md` and moves every App-owned section
-  of the old file under `## App-Specific Rules`. App-owned sections are those
-  absent from `AGENTS.md` at the known base ref; with no known base, every
-  section that is not scaffold text. Edit them sentence by sentence, never
-  dropping a whole section: delete, or rewrite to the collection equivalent,
-  only sentences about data storage, SQL, bootstrap, or the App's own data API
-  mechanics; keep business rules such as roles and permissions, status labels
-  and colors, field meanings, layout, copy, App name, static assets, and
-  attachment limits as written.
 
 ## Verify The Changed Behavior
 
@@ -288,6 +303,11 @@ Scale further verification to affected behavior:
   writes land in the same collections as the deployed App, so write test
   records only where authorized and clean them up; never `deleteMany` or
   recreate a collection to reset it.
+- **Live updates:** when the migration changes the event path, record connection,
+  heartbeat, delivery of an authorized change to the intended viewer, and
+  recovery after reconnect separately. Exercise the affected path with authorized
+  isolated data. If required delivery or reconnect evidence is unavailable, name
+  the missing observation and keep that contract pending.
 - **Runtime/deploy:** when changed or delivering a full migration, verify
   production entry, host/port binding, health, manifest, SSR and client assets
   under the target environment. A static build does not prove deployability.
@@ -327,30 +347,30 @@ runtime membership acceptance.
 
 ## Completion
 
-Report the source/target baseline, scope actually changed, behavior preserved,
-verification passed/failed/not run, remaining concrete blockers, and each
-`AGENTS.md` App-Specific Rules sentence deleted or rewritten, with why. A
-partial scaffold update need not complete unrelated migration work; a full migration
-cannot be called complete while its required runtime or persistence checks remain
-blocked. Distinguish local edits/packages from platform registration, deployment,
-and remote publication. Keep retained compatibility boundaries and intentional
-app divergence explicit so the next update does not overwrite them.
+Re-read the final root guidance against the target and the original App rules.
+Check the file starts with the exact target text once and that every retained
+App rule appears in the App-specific section. Inspect that section
+for instructions to use each retired mechanism and for lost business rules.
+A directive to run old SQL bootstrap blocks the marker even after a green
+build. An upstream prohibition on SQL is valid. Account for each App-owned
+sentence removed or rewritten and why.
 
-For full alignment, verify every applicable target contract before writing
-its marker, including the root `AGENTS.md` rule above: when the old file had
-App-owned sections, `## App-Specific Rules` exists and is not empty. A scoped
-repair or partial upgrade keeps the previous marker (or leaves it absent), even
-if its own checks pass; otherwise the platform would mistake a mixed
-architecture for a fully aligned app. Required checks that could not run are
-pending, not passes.
+For each applicable target contract, report the observed pass, failure or
+missing evidence. Keep the original marker while any required contract fails
+or lacks evidence, including service authorization, private event visibility
+and applicable persistence/runtime checks. Ordinary business-document polish
+can follow. For a missing fixture or historical regression, identify the
+unverified behavior and its relationship to the migration. Defer it only with
+evidence that it falls outside the required checks and the migration preserves
+the affected behavior. Record deferred items separately from passes.
 
-After full alignment verification passes, and only then, set the app's `package.json`
-top-level `tier0Scaffold` to the exact object in `package.json` of the inspected
-scaffold commit: copy `version` (integer) and `ref` (commit hex) as-is; never
-invent, bump, or derive them. If that scaffold `package.json` has no
-`tier0Scaffold`, do not write the field and say so in the report. Never write
-it while any verification fails, when alignment stopped early, or for a
-non-scaffold app.
+After full alignment passes, copy the exact `package.json.tier0Scaffold` object
+from the pinned target, then read it back from the App and compare both fields
+(`version` and `ref`). If the target has no marker, leave it absent and report
+that. A scoped repair, partial upgrade or non-scaffold review never stamps
+the target version. Report the source and target, preserved business behavior,
+intentional divergence and verified marker separately from any publication or
+deployment.
 
 ## List-Page Foundation
 
