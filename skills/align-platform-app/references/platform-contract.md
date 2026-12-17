@@ -383,10 +383,13 @@ as the durable platform source.
 `status: "confirmation_required"`: tell the user to confirm or cancel the role
 plan card in the chat and end the turn. Do not retry, change a `role_key` to
 get around it, or suggest publishing while it waits. The user's next message
-reports the result; after a cancellation, adjust the roles as the user says and
-sync again. You may propose a new name for a reused role but never change its
-`role_key`; the user chooses on the card whether to use the new name. Its
-description is merged with yours.
+reports the result, and `list_business_roles` holds the role names that apply;
+after a cancellation, adjust the roles as the user says and sync again. You may
+propose a new name for any existing role, whether reused, already bound to this
+App or shared with other Apps, but never change its `role_key`. Every rename
+makes the sync return `confirmation_required`, and the user chooses on the card,
+role by role, whether to take the new name or keep the current one. A
+description you send for an existing role is appended to its shared duties.
 
 The scaffold starts with empty role definitions and reserves no role name.
 Default the first version to no more than three business roles total, chosen
