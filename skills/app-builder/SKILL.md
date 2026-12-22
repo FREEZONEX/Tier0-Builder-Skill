@@ -135,9 +135,13 @@ Copy") and `docs/ui-rules.md` ("Product copy and language") describe. An
 older App without `[i18n]` that needs languages is upgraded with
 `align-platform-app`; never add `[i18n]` alone, which breaks `npm run build`
 after the next publish. To name the App in its declared languages, call
-`update_app_info` with `name_i18n` (and `description_i18n`) keyed by locale;
-only the locales sent change, and the default language's name stays
-non-empty.
+`update_app_info` with `name_i18n` (and `description_i18n`) keyed by the
+`supportedLocales` tags; the tool reads `[i18n]` from the workspace
+`artifact.toml` itself. Locales you do not send stay as they are and `""`
+deletes one; `name` alone sets only the default language's name. A locale
+outside `[i18n]`, or an empty default-language name after the change, is
+refused, so after changing `defaultLocale` give the new default language its
+name in the same turn. Without `[i18n]`, send only `name` / `description`.
 
 Before declaring data, inspect and reuse existing business directories through
 the authorized Tier0 metadata tools. Give each new collection a `directoryPath`
