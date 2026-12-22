@@ -13,10 +13,10 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `34be90a849f85a3a725eefc9907d90854fedecc3`, marker
-  `{ "version": 69, "ref": "3435edb" }`; runtime deployment not verified.
+  `d0833a654c11583a33704bfa43dfb6d74781701d` (`feature/app-i18n-name` until it merges), marker
+  `{ "version": 70, "ref": "a447f0b" }`; runtime deployment not verified.
 
-| Surface | Old main / v7 | Cloud / v69 | Migration consequence |
+| Surface | Old main / v7 | Cloud / v70 | Migration consequence |
 | --- | --- | --- | --- |
 | App persistence | `src/db/**`, Drizzle and PostgreSQL | `src/data/collections.ts`, SDK data client via `@/lib/data` | Rewrite declarations and services; preserve business invariants |
 | Initialization | `bootstrapModule`, SQL table/index setup, `db:push` | One ensure of declared collections on first access | Remove SQL bootstrap and scripts; never add a parallel ensure cache |
@@ -29,7 +29,7 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 | Verification | SQL/schema contracts | Data declarations, seeds, data-layer and stream tests | Replace retired gates with the complete upstream file/hash set |
 
 The owning evidence is the two commits' `package.json`/lockfile,
-`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v69 (older sources use `gateway.ts`), `artifact.toml`, the
+`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v70 (older sources use `gateway.ts`), `artifact.toml`, the
 added/removed data files, `AGENTS.md`, and `docs/platform-integration.md`.
 Compare these at the chosen commits; do not infer a rollout from a merged source.
 
@@ -254,10 +254,10 @@ Builder grant management with the current installed SDK. Preserve existing
 grants and disabled policies; verify effective access as the App, not only
 as the management caller. SDK installation does not prove Backend rollout.
 
-## Cloud Apps At v30 → v69
+## Cloud Apps At v30 → v70
 
 Apps at v28–v29 first apply the v30 guidance and grant changes above, then
-this section; install only the v69 SDK. Bring these over together:
+this section; install only the v70 SDK. Bring these over together:
 
 - SDK (v35, v37, v43, v45, v47, v48, v50, v58): set `@tier0/sdk-v2` to the target's exact npm version
   (`0.22.0`; keep a newer one the App already declares) and reconcile the
@@ -546,15 +546,28 @@ this section; install only the v69 SDK. Bring these over together:
   send each role's name in every declared language. Verify with
   `npm run build`, which lists every incomplete copy table and role, then view
   the App in each declared language: no page may mix languages.
+- App name per language (v70): take `#app-name` (its `imports` entry in
+  `package.json`, `scripts/app-name.mjs`, `scripts/app-name-node.mjs`,
+  `src/lib/app-name.d.ts`, and `appName()` in `vite.config.ts` and
+  `gallery/vite.config.ts` when present), `appNameFor` / `useAppName()` in
+  `src/lib/app-chrome.ts`, the tab-title switch in `src/lib/locale.tsx`, the
+  `appNameFor(APP_DEFAULT_LOCALE)` title in `src/routes/__root.tsx`, the
+  layouts that default to it (`Shell.tsx`, `workspace-header.tsx`,
+  `task-layout.tsx`, `MonitorLayout.tsx`), `src/lib/app-chrome.test.mjs` with
+  `scripts/gate-integrity.json`, and `tests/locale.test.tsx`, merging where the
+  App edited them. Remove any hard-coded App name from the App's own pages,
+  keep `APP_NAME` as the default-language name, and set the name in every
+  declared language with `update_app_info` `name_i18n`.
 - Use the root guidance installed at the start (v40 adds "AI Features", v41 the aliases, v43
   `avatarUrl`, v44 the visitor reload, v45 "App Identity and Product Copy",
   v46 the unique/TTL-only `indexes` rule in "App Data", v49 the lean
   collection rules, v50 external aliases, v52 the source-locations plugin,
   v54 on-demand SDK upgrades, v55 printing and attachments, v58 local git
   development, v61 navigation labels, v65 the component library rules, v67
-  `[i18n]` and role names per language). Refresh
+  `[i18n]` and role names per language, v70 the App name per language).
+  Refresh
   `docs/app-data.md`,
   `docs/platform-integration.md`, `docs/role-registration.md`, and from v40
   `docs/operator-ux.md`, `docs/ui-rules.md`, `docs/component-kit.md` and
-  `DESIGN.md` as the entrypoint describes, then write the v69 marker only after
+  `DESIGN.md` as the entrypoint describes, then write the v70 marker only after
   full verification.

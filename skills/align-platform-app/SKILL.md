@@ -69,7 +69,7 @@ writing the marker. An explicit import/migration request still proceeds.
   persistence rewrite, v8 replaces its local client, and v9–v11 reconcile
   SDK/runtime contracts. Apps before v27 also need the coordinated visitor,
   service-authorization and change-relay migration before the v28 SDK can run.
-  Already aligned v28–v29 Apps follow the v30 and v30 → v69 sections for the
+  Already aligned v28–v29 Apps follow the v30 and v30 → v70 sections for the
   SDK and guidance refresh, without another persistence rewrite.
   Whether records exist depends on the target
   collections, not the version. Mixed or partially upgraded apps need a
@@ -247,7 +247,7 @@ acceptance pending/passed" separately.
   runtime `resolveAppId()` for platform App identity, not the human name or a
   hard-coded UUID. Application files use platform File Storage.
 - The platform SDK is `@tier0/sdk-v2`; copy the exact dependency spec from the
-  selected scaffold (npm `0.22.0` at v69; keep a newer exact release the App
+  selected scaffold (npm `0.22.0` at v70; keep a newer exact release the App
   already declares), reconcile the authoritative
   lockfile and delete any old local SDK archive. `client.streams` and
   `Tier0MQClient` run only on the App server; browser pages call
@@ -338,7 +338,7 @@ otherwise inspect available logs/tools and report unavailable verification.
 
 For a scoped member-picker repair, preserve business code and data while
 updating the selected SDK dependency and lockfile together.
-Use the SDK version the selected scaffold pins (0.22.0 at v69), or keep a
+Use the SDK version the selected scaffold pins (0.22.0 at v70), or keep a
 newer one the App already declares.
 For pre-v27 Apps this also requires the coordinated auth/data/stream migration
 in [cloud-architecture-upgrade.md](references/cloud-architecture-upgrade.md#cloud-apps-before-v27).

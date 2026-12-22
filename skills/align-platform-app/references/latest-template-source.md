@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-12-22 at `34be90a849f85a3a725eefc9907d90854fedecc3`
-(scaffold PR #196, a notification-docs change after the v69 stamp). Its
-`package.json.tier0Scaffold` is `{ "version": 69, "ref": "3435edb" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-12-22 at `d0833a654c11583a33704bfa43dfb6d74781701d`
+(branch `feature/app-i18n-name`). Its `package.json.tier0Scaffold` is
+`{ "version": 70, "ref": "a447f0b" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -161,8 +161,17 @@ follows the platform language), every copy table uses `"en-US"`, and
 column for each declared language. `roles.json` entries carry
 `default_locale` and `role_name_i18n` (optional `role_description_i18n`)
 instead of `name`, `ROLE_METADATA` keeps only `defaultRoute` and
-`ROLE_LABELS` goes (scaffold PR #193). v31 was an intermediate stamp inside
-the v32 change and never landed separately.
+`ROLE_LABELS` goes (scaffold PR #193). v70 shows the platform's App name in
+the current language: `#app-name` (`scripts/app-name.mjs` as a Vite plugin,
+`scripts/app-name-node.mjs` under Node) reads `name_i18n` / `name` from the
+`meta.json` the platform writes into the package on publish and export, and
+`appNameFor` / `useAppName()` in `src/lib/app-chrome.ts` pick
+`name_i18n[current locale]`, then `name_i18n[defaultLocale]`, then `name`,
+then `APP_NAME` for the Shell, layout titles and browser tab. The App's Git
+has no `meta.json`, so Builder Preview and local runs show `APP_NAME`, the
+default-language name; renames go through `update_app_info` `name_i18n`.
+v31 was an intermediate stamp inside the v32 change and never landed
+separately.
 
 The dependency is `"@tier0/sdk-v2": "0.22.0"` (since v58), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of

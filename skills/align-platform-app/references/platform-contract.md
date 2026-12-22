@@ -66,7 +66,7 @@ Required target invariants:
 ## SDK Upgrades
 
 From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.22.0`
-at v69). Copy that dependency spec and reconcile the authoritative lockfile
+at v70). Copy that dependency spec and reconcile the authoritative lockfile
 while preserving business dependencies, so the SDK entry resolves from
 registry.npmjs.org. Copy a template lockfile only for an otherwise matching
 graph. Verify lockfile integrity and installed package version separately.
@@ -475,7 +475,13 @@ inspect actual affected layouts rather than treating heuristics as hard failures
 
 Keep App identity centralized in `src/lib/app-chrome.ts`:
 
-- Set `APP_NAME` to the real business App name.
+- Keep the App name on the platform, one per declared language: set and
+  rename it with `update_app_info({ name_i18n })`, a name for every
+  `supportedLocales` language (descriptions the same way with
+  `description_i18n`). From v70 the deployed App shows the name for the
+  current language from the `meta.json` the platform writes on publish and
+  export (`useAppName()`); Builder Preview and local runs have no `meta.json`
+  and show `APP_NAME`, so set `APP_NAME` to the name in `defaultLocale`.
 - Declare the App's languages once in `artifact.toml` `[i18n]` (v67):
   `supportedLocales` and `defaultLocale`, language-REGION tags such as `en-US`
   and `zh-CN`. `src/lib/app-chrome.ts` reads them as `APP_SUPPORTED_LOCALES` /
@@ -493,9 +499,9 @@ Keep App identity centralized in `src/lib/app-chrome.ts`:
 - Write UI copy as the target's `AGENTS.md` ("App Identity and Product
   Copy") and `docs/ui-rules.md` ("Product copy and language") describe:
   `defineCopy` tables with a column for every declared language, read with
-  `useCopy` / `useUiText`. `APP_NAME` stays in `APP_DEFAULT_LOCALE`;
-  navigation labels follow the current locale (v61) and role names come from
-  `roles.json` in the current locale (v67).
+  `useCopy` / `useUiText`. Navigation labels follow the current locale (v61),
+  role names come from `roles.json` in the current locale (v67), and the App
+  name follows it too (v70).
 - Replace placeholder product and shell copy.
 - Preserve an existing valid brand during alignment; do not rebrand merely
   because the upstream placeholder changed.
