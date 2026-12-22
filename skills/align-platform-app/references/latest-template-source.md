@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-12-22 at `d0833a654c11583a33704bfa43dfb6d74781701d`
+Inspected on 2026-12-22 at `cb5a85e709cecd50b179919351a5c7a5563be29a`
 (branch `feature/app-i18n-name`). Its `package.json.tier0Scaffold` is
-`{ "version": 70, "ref": "a447f0b" }`. Since v30 (`5d1fc93`), v32 accepts
+`{ "version": 70, "ref": "185077d" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes

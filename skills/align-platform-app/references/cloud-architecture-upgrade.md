@@ -13,8 +13,8 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `d0833a654c11583a33704bfa43dfb6d74781701d` (`feature/app-i18n-name` until it merges), marker
-  `{ "version": 70, "ref": "a447f0b" }`; runtime deployment not verified.
+  `cb5a85e709cecd50b179919351a5c7a5563be29a` (`feature/app-i18n-name` until it merges), marker
+  `{ "version": 70, "ref": "185077d" }`; runtime deployment not verified.
 
 | Surface | Old main / v7 | Cloud / v70 | Migration consequence |
 | --- | --- | --- | --- |
