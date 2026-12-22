@@ -4,9 +4,9 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-12-02 at `091c586c93aecbddab46fd152a6106bb45b7258d`
-(scaffold PR #180). Its `package.json.tier0Scaffold` is
-`{ "version": 55, "ref": "6839928" }`. Since v30 (`5d1fc93`), v32 accepts
+Inspected on 2026-12-22 at `34be90a849f85a3a725eefc9907d90854fedecc3`
+(scaffold PR #196, a notification-docs change after the v69 stamp). Its
+`package.json.tier0Scaffold` is `{ "version": 69, "ref": "3435edb" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
 the forwarded request origin, v35 installs the SDK from npm and deletes
@@ -124,15 +124,52 @@ codes are drawn while rendering from `qrcode`'s synchronous `create()`.
 `docs/platform-integration.md` (Attachments) make it the only way to print
 and make `AttachmentUpload readOnly`, fed by one App file route that checks
 the App role, the way to show attachments; `tests/print-sheet.test.tsx` runs
-in `test:components` (uns-swe#1023; scaffold PR #180). v31 was an
-intermediate stamp inside the v32 change and never landed separately.
+in `test:components` (uns-swe#1023; scaffold PR #180). v56 (scaffold PR
+#181) and v65 (scaffold PR #191) extend the component library: the chat kit,
+SVG canvas and visualization components, adaptive shell and task layouts,
+`APP_THEME` and new `UI_COPY` keys in `src/lib/app-chrome.ts`, the
+`react-dnd` / `react-dnd-touch-backend` dependencies, `tests/chat-kit.test.ts`
+in `test:components`, and rewritten `DESIGN.md`, `docs/component-kit.md`,
+`docs/ui-rules.md` and `docs/operator-ux.md`. v57 deploys with
+`npm run build:deploy` (`vite build` only) in `artifact.toml`; the postbuild
+gates run only in the Builder's `npm run build` (scaffold PR #183). v58
+(scaffold PR #182) moves to SDK 0.22.0, makes `@tanstack/router-core` and
+`@tanstack/history` direct dependencies, loads `.env` / `.env.local` in a
+local `vite dev` outside a platform session and documents local git
+development with a Tier0 MCP key; v60 (scaffold PR #185) removes its App
+Streams and table-face additions again and keeps the rest. v59 shows "Demo
+User" in template previews (`src/services/user-display.ts`, scaffold PR
+#184). v61 renders navigation labels in the current App locale (guidance
+only, scaffold PR #187). v62 makes prebuilt artifacts path-relocatable:
+`src/lib/base-path.ts` behind `apiUrl()`, `src/router.tsx` and the locked
+`src/start.ts`, an internal HTTP origin in `server-url.mjs` / `server.mjs`,
+and `tests/base-path.test.ts` in `test:server` (scaffold PR #188); v63 anchors
+each request URL to the base origin so the CSRF guard cannot be bypassed
+(scaffold PR #189), and v64 removes the injected base-path script once it has
+run, avoiding React hydration error #418 (scaffold PR #190). v66, v68 and v69
+change only `docs/role-registration.md`: renames, unbinds from a live App and
+description changes wait for Builder confirmation, and a cancelled plan is
+synced again only when the user asks (scaffold PRs #192, #194, #195). v67
+declares the App languages once in `artifact.toml` `[i18n]`
+(`supportedLocales`, `defaultLocale`, language-REGION tags such as `en-US`),
+read at build time through `#app-language` (the locked
+`scripts/app-language.mjs` as a Vite plugin, `scripts/app-language-node.mjs`
+under Node). `APP_SUPPORTED_LOCALES` / `APP_DEFAULT_LOCALE` become constants
+read from it, `APP_FOLLOW_PLATFORM_LANGUAGE` is removed (the App always
+follows the platform language), every copy table uses `"en-US"`, and
+`defineCopy` with the locked `src/lib/locale-contracts.test.mjs` requires a
+column for each declared language. `roles.json` entries carry
+`default_locale` and `role_name_i18n` (optional `role_description_i18n`)
+instead of `name`, `ROLE_METADATA` keeps only `defaultRoute` and
+`ROLE_LABELS` goes (scaffold PR #193). v31 was an intermediate stamp inside
+the v32 change and never landed separately.
 
-The dependency is `"@tier0/sdk-v2": "0.21.0"` (since v50), an
+The dependency is `"@tier0/sdk-v2": "0.22.0"` (since v58), an
 exact npm release. Like 0.11.0 and the local `0.10.1-aenv.13` archive of
 v32–v34, it accepts only employee visitors. Install it with npm from that spec
 and reconcile the lockfile: `resolved`
-`https://registry.npmjs.org/@tier0/sdk-v2/-/sdk-v2-0.21.0.tgz`, integrity
-`sha512-CmtopE0aYPp/VE7JOGNs5KIXfi01D2Ty3Py3a0c1fXM3MX9sMFWQTe1bcCbXbbN2jr5sWCtZTCiXehTfpE0Diw==`.
+`https://registry.npmjs.org/@tier0/sdk-v2/-/sdk-v2-0.22.0.tgz`, integrity
+`sha512-kpCtJkwtY+t09IXz6YDJTvovzIBzz+ceMGYXLKkJtFaDhMCWfYnSpVmspgeh5Afr9iRciUWbqU45T7XGfHqTJw==`.
 It keeps SDK 0.10.1's Backend contract
 `07ef8cd30a5465a98c8e6ee0892d02360aee8761` and updates the Source/Stream
 public schema to Backend `0edf6335c76dfd442a071ee706be3a523c8ecbfb`; Stream
@@ -156,7 +193,10 @@ runtime 2.3.0 and later. 0.21.0 adds external `{ alias, schema? }` collection
 references resolved from `/uns/app/context` across `collection()`,
 `aggregate`, `queryBatch`, `transact` and `createChangeRelay`
 (`includeExternal`), `data.resolveCollectionId()` and
-`EXTERNAL_COLLECTION_UNBOUND`.
+`EXTERNAL_COLLECTION_UNBOUND`. 0.22.0 adds draft and published table faces
+selected by the App key (Backend `af1c83078` or later), `access: 'read'`
+declarations, per-alias ensure statuses, `TIER0_RUNTIME` ahead of `NODE_ENV`,
+and the `streams.requests.use({ stream, entry })` selector.
 Features that need a newer Backend are refused by older servers without a
 fallback.
 Source compatibility is not evidence of deployment or live authorization.
@@ -225,7 +265,8 @@ Read the relevant current files and their changes since the app's known base:
 | --- | --- |
 | Generation/design | `AGENTS.md`, `DESIGN.md`, `docs/operator-ux.md`, `src/styles/globals.css`, `src/components/{Shell.tsx,shell-modules.ts,nav-icons.ts}`, affected components |
 | Dependencies/build | `package.json`, `package-lock.json`, `artifact.toml`, `scripts/post-build-verify.mjs`, `scripts/gate-integrity.json` and its listed files |
-| Runtime/routing | `server.mjs`, `server-url.mjs`, `vite.config.ts`, `src/start.ts`, `src/router.tsx`, root/layout routes, health/manifest, route-nesting tests, `tests/server-url.test.mjs` |
+| Runtime/routing | `server.mjs`, `server-url.mjs`, `vite.config.ts`, `src/start.ts`, `src/router.tsx`, `src/lib/base-path.ts`, root/layout routes, health/manifest, route-nesting tests, `tests/{server-url.test.mjs,base-path.test.ts}` |
+| Languages | `artifact.toml` `[i18n]`, `package.json` `imports`, `scripts/app-language{,-node}.mjs`, `src/lib/{app-chrome.ts,app-language.d.ts,locale.tsx,locale-contracts.test.mjs}`, every `defineCopy` table, `roles.json`, `tests/locale.test.tsx` |
 | Identity/roles | `docs/platform-integration.md`, `docs/role-registration.md`, `src/lib/{visitor,auth,server-fn-policy,permissions,role-metadata,app-id,app-chrome}.ts`, `roles.json`, auth/role tests |
 | Persistence | `src/lib/data/{index,query,changes}.ts`, `src/routes/api/uns/subscribe.ts`, `src/lib/record-changes.ts`, `src/lib/route-handlers.ts`, `src/data/collections.ts`, `src/data/seed-utils.ts`, `src/start.ts` (abort signal), `src/lib/change-visibility.ts`, `scripts/data-schema.mjs`, `src/lib/data-contracts.test.mjs`, `tests/*.test.ts` |
 | AI | `src/services/ai/{provider,chat}.ts`, `src/routes/api/ai/chat.ts`, `src/components/ai/`, `vite.config.ts` `optimizeDeps`, `tests/{ai-chat.test.ts,credential-guidance.test.mjs}` |
