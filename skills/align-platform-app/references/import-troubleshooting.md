@@ -245,7 +245,9 @@ changes. Then verify:
 Remove stale client role stores and query/body/header/Cookie overrides. Confirm
 every business role is synchronized across `PERMISSION_MATRIX`,
 `ROLE_METADATA`, and `roles.json`, every `role_key` matches
-`^[a-z]+(_[a-z]+)*$`, and every entry has a non-empty `name`. An import warning
+`^[a-z]+(_[a-z]+)*$`, and every entry has its names in the target's format
+(from v67 `role_name_i18n` in every `[i18n]` language, before it a non-empty
+`name`). An import warning
 `roles_invalid` / `roles_failed` or `roles[i].name is required` means no role
 was linked; fix the file as in
 [Platform Role Registration](platform-contract.md#platform-role-registration)

@@ -13,15 +13,15 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `091c586c93aecbddab46fd152a6106bb45b7258d`, marker
-  `{ "version": 55, "ref": "6839928" }`; runtime deployment not verified.
+  `18d1e8b426b5413f0216ebd191a5d9ad2ce387b4`, marker
+  `{ "version": 70, "ref": "185077d" }`; runtime deployment not verified.
 
-| Surface | Old main / v7 | Cloud / v55 | Migration consequence |
+| Surface | Old main / v7 | Cloud / v70 | Migration consequence |
 | --- | --- | --- | --- |
 | App persistence | `src/db/**`, Drizzle and PostgreSQL | `src/data/collections.ts`, SDK data client via `@/lib/data` | Rewrite declarations and services; preserve business invariants |
 | Initialization | `bootstrapModule`, SQL table/index setup, `db:push` | One ensure of declared collections on first access | Remove SQL bootstrap and scripts; never add a parallel ensure cache |
 | Runtime configuration | `DATABASE_URL`, `DIRECT_DATABASE_URL`, `DB_SCHEMA` | Injected `TIER0_API_HOST` / `TIER0_API_KEY` | Remove app database connection usage; no credential UI |
-| SDK | `@tier0/sdk` `^0.5.4` (locked 0.5.4) | `@tier0/sdk-v2` 0.21.0, exact npm version | Rewrite removed APIs; package rename alone is insufficient |
+| SDK | `@tier0/sdk` `^0.5.4` (locked 0.5.4) | `@tier0/sdk-v2` 0.22.0, exact npm version | Rewrite removed APIs; package rename alone is insufficient |
 | Request scope | Gateway auth and CSRF middleware | `X-Tier0-Visitor` plus `runWithAbortSignal(request.signal, ...)` | App services enforce visitor data permissions; platform data calls act as App |
 | Live App records | Request hooks / polling | `useRecordChanges` and authenticated `/api/uns/subscribe` | Events invalidate reads; they do not replace authorized API reads |
 | Preview roles | Single selected role | Selected role set with permission union | Update Gateway/auth helpers and multi-role tests together |
@@ -29,7 +29,7 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 | Verification | SQL/schema contracts | Data declarations, seeds, data-layer and stream tests | Replace retired gates with the complete upstream file/hash set |
 
 The owning evidence is the two commits' `package.json`/lockfile,
-`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v55 (older sources use `gateway.ts`), `artifact.toml`, the
+`src/start.ts`, `src/lib/{visitor,auth,tier0}.ts` at v70 (older sources use `gateway.ts`), `artifact.toml`, the
 added/removed data files, `AGENTS.md`, and `docs/platform-integration.md`.
 Compare these at the chosen commits; do not infer a rollout from a merged source.
 
@@ -254,13 +254,13 @@ Builder grant management with the current installed SDK. Preserve existing
 grants and disabled policies; verify effective access as the App, not only
 as the management caller. SDK installation does not prove Backend rollout.
 
-## Cloud Apps At v30 → v55
+## Cloud Apps At v30 → v70
 
 Apps at v28–v29 first apply the v30 guidance and grant changes above, then
-this section; install only the v55 SDK. Bring these over together:
+this section; install only the v70 SDK. Bring these over together:
 
-- SDK (v35, v37, v43, v45, v47, v48, v50): set `@tier0/sdk-v2` to the target's exact npm version
-  (`0.21.0`; keep a newer one the App already declares) and reconcile the
+- SDK (v35, v37, v43, v45, v47, v48, v50, v58): set `@tier0/sdk-v2` to the target's exact npm version
+  (`0.22.0`; keep a newer one the App already declares) and reconcile the
   lockfile so its entry resolves from the npm
   registry. Delete old `vendor/tier0-sdk-v2-*.tgz` archives, including the
   v32–v34 `0.10.1-aenv.13` build, and `vendor/` itself when nothing else uses
@@ -359,7 +359,7 @@ this section; install only the v55 SDK. Bring these over together:
   (scaffold PR #154) the same way.
 - Platform language (v45, scaffold PR #163): take the target's locale block of
   `src/lib/app-chrome.ts` (`APP_SUPPORTED_LOCALES`, `APP_DEFAULT_LOCALE`,
-  `APP_FOLLOW_PLATFORM_LANGUAGE`, `resolveAppLocale`, `defineCopy`,
+  `APP_FOLLOW_PLATFORM_LANGUAGE`, removed again in v67, `resolveAppLocale`, `defineCopy`,
   `CopyMessage`, `UI_COPY`), the new `src/lib/locale.tsx`,
   `tests/locale.test.tsx` with its `test:components` entry, the
   `LocaleProvider` in `src/routes/__root.tsx` (also in a customized root), the
@@ -481,13 +481,93 @@ this section; install only the v55 SDK. Bring these over together:
   `PrintDialog` where the App prints by template, and its print CSS goes; a
   hand-written attachment list becomes `AttachmentUpload readOnly` over one
   App file route.
+- Component library (v56, scaffold PR #181; v65, scaffold PR #191): take the
+  shipped components, layouts, styles and assets the target changes, `APP_THEME`
+  and the new `UI_COPY` keys in `src/lib/app-chrome.ts`, `react-dnd` and
+  `react-dnd-touch-backend` with their lockfile entries, and
+  `tests/chat-kit.test.ts` with its `test:components` entry, merging where the
+  App edited them.
+- Deploy build (v57, scaffold PR #183): add the `build:deploy` script, set the
+  `artifact.toml` production build to
+  `npm ci && npm run build:deploy && npm prune --omit=dev` and take
+  `tests/artifact-contract.test.mjs`. The deploy build then skips the postbuild
+  gates, so run the full `npm run build` before publishing.
+- Local development (v58, scaffold PR #182, as kept by v60, scaffold PR #185):
+  take `@tanstack/router-core` and `@tanstack/history` as direct dependencies
+  at the target's versions, the local `.env` loading in `vite.config.ts`,
+  `.env.example` and `.gitignore`.
+- Template preview user (v59, scaffold PR #184): take
+  `src/services/user-display.ts`, `tests/user-display.test.ts` and the
+  user-block change in `src/routes/{_app,monitor,review,station}.tsx`, merging
+  where the App edited them.
+- Navigation labels (v61, scaffold PR #187): guidance only; render the App's
+  navigation labels through `defineCopy` as the target's `docs/ui-rules.md`
+  ("Page copy and navigation") describes.
+- Base path and request origin (v62, v63, v64; scaffold PRs #188, #189, #190):
+  take `server-url.mjs`, `tests/server-url.test.mjs`, the new
+  `src/lib/base-path.ts` with `tests/base-path.test.ts` (`test:server` now runs
+  through `tsx`), `apiUrl()` in `src/lib/utils.ts`, `src/router.tsx`, the
+  base-path lines of `vite.config.ts`, and the locked `src/start.ts` with
+  `scripts/gate-integrity.json`; merge the target's `server.mjs` changes into a
+  customized one. Without v63 a crafted request URL bypasses the CSRF guard.
+- Role confirmation (v66, v68, v69; scaffold PRs #192, #194, #195): guidance
+  only (`docs/role-registration.md`).
+- App languages (v67, scaffold PR #193): settle the languages first as
+  [App Identity And Design Contract](platform-contract.md#app-identity-and-design-contract)
+  describes, then change these together, merging where the App edited them:
+  - `artifact.toml` `[i18n]` with those `supportedLocales` and `defaultLocale`;
+  - `#app-language`: the `imports` entry in `package.json`, the locked
+    `scripts/app-language.mjs` and `scripts/app-language-node.mjs`,
+    `src/lib/app-language.d.ts`, and `appLanguage()` in `vite.config.ts` (and
+    `gallery/vite.config.ts` when present);
+  - the target's language block of `src/lib/app-chrome.ts`, which reads
+    `#app-language`; delete `APP_FOLLOW_PLATFORM_LANGUAGE` and its uses;
+  - every `defineCopy` table, the App's own included: rename the `en` column
+    to `"en-US"` (every tag becomes language-REGION) and add a column for each
+    other declared language;
+  - `roles.json`: per role `default_locale` (the App's `defaultLocale`; a
+    historical workspace role keeps `""`), `role_name_i18n` with a name in
+    every declared language, starting from the old `name` in its language, and
+    `role_description_i18n` likewise when the role has a description; delete
+    `name` and `description`;
+  - `src/lib/role-metadata.ts` keeps only `defaultRoute`, `ROLE_LABELS` leaves
+    `src/lib/permissions.ts`, and take `src/components/Shell.tsx`,
+    `src/components/layouts/task-layout.tsx` and `src/routes/api/manifest.ts`;
+  - `src/lib/permissions.test.mjs`, `src/lib/app-chrome.test.mjs`,
+    `tests/locale.test.tsx`, `tests/role-contract.test.mjs`, the locked
+    `src/lib/locale-contracts.test.mjs` with its step in
+    `scripts/post-build-verify.mjs`, and `scripts/gate-integrity.mjs` with
+    `scripts/gate-integrity.json`.
+  Never add `[i18n]` alone. The App code ignores it, but the platform then
+  treats the App as declared and on the next publish or export rewrites
+  `roles.json` with `role_name_i18n` and no `name`, so the old
+  `permissions.test.mjs` fails `npm run build` from then on. Once `[i18n]`
+  exists, copy it as `app_language` into every `sync_business_roles` call and
+  send each role's name in every declared language. Verify with
+  `npm run build`, which lists every incomplete copy table and role, then view
+  the App in each declared language: no page may mix languages.
+- App name per language (v70, scaffold PR #197): take `#app-name` (its
+  `imports` entry in `package.json`, `scripts/app-name.mjs`, `scripts/app-name-node.mjs`,
+  `src/lib/app-name.d.ts`, and `appName()` in `vite.config.ts` and
+  `gallery/vite.config.ts` when present), `appNameFor` / `useAppName()` in
+  `src/lib/app-chrome.ts`, the tab-title switch in `src/lib/locale.tsx`, the
+  `appNameFor(APP_DEFAULT_LOCALE)` title in `src/routes/__root.tsx`, the
+  layouts that default to it (`Shell.tsx`, `workspace-header.tsx`,
+  `task-layout.tsx`, `MonitorLayout.tsx`), `src/lib/app-chrome.test.mjs` with
+  `scripts/gate-integrity.json`, and `tests/locale.test.tsx`, merging where the
+  App edited them. Remove any hard-coded App name from the App's own pages,
+  keep `APP_NAME` as the default-language name, and set the name in every
+  declared language with `update_app_info` `name_i18n`.
 - Use the root guidance installed at the start (v40 adds "AI Features", v41 the aliases, v43
   `avatarUrl`, v44 the visitor reload, v45 "App Identity and Product Copy",
   v46 the unique/TTL-only `indexes` rule in "App Data", v49 the lean
   collection rules, v50 external aliases, v52 the source-locations plugin,
-  v54 on-demand SDK upgrades, v55 printing and attachments). Refresh
+  v54 on-demand SDK upgrades, v55 printing and attachments, v58 local git
+  development, v61 navigation labels, v65 the component library rules, v67
+  `[i18n]` and role names per language, v70 the App name per language).
+  Refresh
   `docs/app-data.md`,
   `docs/platform-integration.md`, `docs/role-registration.md`, and from v40
   `docs/operator-ux.md`, `docs/ui-rules.md`, `docs/component-kit.md` and
-  `DESIGN.md` as the entrypoint describes, then write the v55 marker only after
+  `DESIGN.md` as the entrypoint describes, then write the v70 marker only after
   full verification.

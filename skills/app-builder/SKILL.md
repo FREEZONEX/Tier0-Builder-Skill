@@ -125,11 +125,23 @@ technical message behind "Details" (target scaffold `docs/ui-rules.md`,
 warning icons or `error.message` text, do not show a failed load as "No data",
 and do not pick wording by HTTP status or English error text.
 
-The App follows the platform language. Write every visible string in a
-`defineCopy` table read with `useCopy` (shared labels through `useUiText()`)
-in each `APP_SUPPORTED_LOCALES` language, with `APP_DEFAULT_LOCALE` set to the
-product language (target scaffold `AGENTS.md`, "App Identity and Product
-Copy", and `docs/ui-rules.md`, "Product copy and language").
+The App follows the platform language. From scaffold v67 its languages are
+`[i18n]` in `artifact.toml` (`supportedLocales`, `defaultLocale` set to the
+product language), read as `APP_SUPPORTED_LOCALES` / `APP_DEFAULT_LOCALE`.
+Write every visible string in a `defineCopy` table read with `useCopy`
+(shared labels through `useUiText()`) with a column for every declared
+language, as the target scaffold's `AGENTS.md` ("App Identity and Product
+Copy") and `docs/ui-rules.md` ("Product copy and language") describe. An
+older App without `[i18n]` that needs languages is upgraded with
+`align-platform-app`; never add `[i18n]` alone, which breaks `npm run build`
+after the next publish. To name the App in its declared languages, call
+`update_app_info` with `name_i18n` (and `description_i18n`), a name for every
+`supportedLocales` tag; the tool reads `[i18n]` from the workspace
+`artifact.toml` itself. Locales you do not send stay as they are and `""`
+deletes one; `name` alone sets only the default language's name. A locale
+outside `[i18n]`, or an empty default-language name after the change, is
+refused, so after changing `defaultLocale` give the new default language its
+name in the same turn. Without `[i18n]`, send only `name` / `description`.
 
 Before declaring data, inspect and reuse existing business directories through
 the authorized Tier0 metadata tools. Give each new collection a `directoryPath`
@@ -165,7 +177,9 @@ implicitly authorize resetting data or recreating collections.
 
 Derive business roles from the SRS and register each across the target
 scaffold's required surfaces in one pass; every `roles.json` entry needs
-`role_key` and a non-empty `name`, not `display_name`. Do not assume a
+`role_key` and its names in the format the App's `docs/role-registration.md`
+describes (from v67 `role_name_i18n` in every `[i18n]` language, before it a
+non-empty `name`), never `display_name`. Do not assume a
 reserved admin role or preview fallback. Verify each defined role's intended
 permissions and the current empty-role behavior; preserve roleless scope when
 appropriate. No `root` or Full Access role is generated for development. The

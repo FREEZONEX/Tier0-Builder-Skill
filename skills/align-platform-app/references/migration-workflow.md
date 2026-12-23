@@ -84,9 +84,11 @@ read-only inventory:
   -> `AttachmentUpload readOnly` over an App file route (v55;
   `platform-contract.md`, App Identity And Design Contract)
 - source App name/icon -> `app-chrome` identity and platform metadata
-- source languages -> `APP_SUPPORTED_LOCALES` (adding any the target lacks),
-  the language it shows first -> `APP_DEFAULT_LOCALE`, its message catalogs and
-  inline strings -> page `defineCopy` tables in every supported locale; its own
+- source languages -> `supportedLocales` in `artifact.toml` `[i18n]`, the
+  language it shows first -> `defaultLocale` (language-REGION tags; choose them
+  as `platform-contract.md`, App Identity And Design Contract, describes), its
+  message catalogs and inline strings -> page `defineCopy` tables with a column
+  for every declared language; its own
   locale state gives way to the target's `LocaleProvider` (target
   `docs/ui-rules.md`, "Product copy and language")
 - source env var -> platform/runtime source or removed setting
@@ -167,8 +169,8 @@ For the remaining work, prefer this sequence:
    primary display role. Three roles is first-version guidance, not a migration
    cap. Preserve every materially distinct source role, with no reserved or
    fallback role; never silently drop, broaden, collapse, or zero-permission one.
-10. Finish App identity: real name and `APP_DEFAULT_LOCALE` in `app-chrome`,
-    copy in `defineCopy` tables for every supported locale, placeholder copy
+10. Finish App identity: real name in `app-chrome`, `defaultLocale` in
+    `[i18n]`, copy in `defineCopy` tables for every declared language, placeholder copy
     removed, and—when generated or rebranded—the same platform-ready
     root `icon.png` copied byte-for-byte to `public/app-icon.png`, then
     registered from the root path. Persist any registered cover as root
@@ -272,7 +274,8 @@ For the whole app, verify the contracts applicable to the pinned target and migr
   rule, `PERMISSION_MATRIX`, `ROLE_METADATA`, and `roles.json` entry has a
   verified target equivalent. `role_key` values satisfy
   `^[a-z]+(_[a-z]+)*$`; every matrix role, including a business-defined
-  `admin`, appears in `roles.json` with a non-empty `name`. Role-count
+  `admin`, appears in `roles.json` with its names in the target's format
+  (from v67 `role_name_i18n` in every `[i18n]` language). Role-count
   guidance is advisory; no source role is silently lost, broadened,
   collapsed, or left with zero permissions.
 - Role tests cover preview view-as with one and several selected roles

@@ -29,6 +29,17 @@ different, the Builder offers the user one of these instructions:
 Treat either as an existing scaffold update against the target above, ending
 with the `tier0Scaffold` write-back described under Completion.
 
+For an App without `[i18n]` in `artifact.toml`, Builder Settings offers an
+"Upgrade scaffold for i18n" action that fills `/skill:align-platform-app`
+followed by a request such as 「升级后要支持多语言」. Treat it as the same
+update, to v67 or later. Settle the languages as
+[App Identity And Design Contract](references/platform-contract.md#app-identity-and-design-contract)
+describes, asking the user when the message does not name them, and make the
+v67 code changes in
+[cloud-architecture-upgrade.md](references/cloud-architecture-upgrade.md)
+with the declaration. `[i18n]` added alone breaks `npm run build` after the
+next publish.
+
 ## Choose The Scope
 
 Identify the source using its marker, Git history, and actual platform files
@@ -58,7 +69,7 @@ writing the marker. An explicit import/migration request still proceeds.
   persistence rewrite, v8 replaces its local client, and v9–v11 reconcile
   SDK/runtime contracts. Apps before v27 also need the coordinated visitor,
   service-authorization and change-relay migration before the v28 SDK can run.
-  Already aligned v28–v29 Apps follow the v30 and v30 → v55 sections for the
+  Already aligned v28–v29 Apps follow the v30 and v30 → v70 sections for the
   SDK and guidance refresh, without another persistence rewrite.
   Whether records exist depends on the target
   collections, not the version. Mixed or partially upgraded apps need a
@@ -184,7 +195,9 @@ acceptance pending/passed" separately.
   legacy identity-header fallbacks, token verifiers or JWKS configuration.
   `app_roles` supplies every assigned role; `active_role` only orders display.
   Every defined role must be represented in matrix, metadata, and `roles.json`;
-  each `roles.json` entry needs a non-empty `name`, not `display_name`.
+  each `roles.json` entry follows the target's format (from v67
+  `role_name_i18n` in every `[i18n]` language, before it a non-empty `name`),
+  never `display_name`.
   The current template recommends at most three roles for a first version;
   this is advisory, not a cap on migrating existing business roles. Preserve roleless sources without inventing
   privileges. Use the reference's environment-specific auth checks when affected.
@@ -234,7 +247,7 @@ acceptance pending/passed" separately.
   runtime `resolveAppId()` for platform App identity, not the human name or a
   hard-coded UUID. Application files use platform File Storage.
 - The platform SDK is `@tier0/sdk-v2`; copy the exact dependency spec from the
-  selected scaffold (npm `0.21.0` at v55; keep a newer exact release the App
+  selected scaffold (npm `0.22.0` at v70; keep a newer exact release the App
   already declares), reconcile the authoritative
   lockfile and delete any old local SDK archive. `client.streams` and
   `Tier0MQClient` run only on the App server; browser pages call
@@ -325,7 +338,7 @@ otherwise inspect available logs/tools and report unavailable verification.
 
 For a scoped member-picker repair, preserve business code and data while
 updating the selected SDK dependency and lockfile together.
-Use the SDK version the selected scaffold pins (0.21.0 at v55), or keep a
+Use the SDK version the selected scaffold pins (0.22.0 at v70), or keep a
 newer one the App already declares.
 For pre-v27 Apps this also requires the coordinated auth/data/stream migration
 in [cloud-architecture-upgrade.md](references/cloud-architecture-upgrade.md#cloud-apps-before-v27).

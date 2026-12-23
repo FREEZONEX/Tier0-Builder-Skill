@@ -65,8 +65,8 @@ Required target invariants:
 
 ## SDK Upgrades
 
-From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.21.0`
-at v55). Copy that dependency spec and reconcile the authoritative lockfile
+From v35 the scaffold pins `@tier0/sdk-v2` to an exact npm release (`0.22.0`
+at v70). Copy that dependency spec and reconcile the authoritative lockfile
 while preserving business dependencies, so the SDK entry resolves from
 registry.npmjs.org. Copy a template lockfile only for an otherwise matching
 graph. Verify lockfile integrity and installed package version separately.
@@ -354,7 +354,8 @@ For pre-v27 migration, do not copy stale signed-token wording from
 Keep every business role aligned across:
 
 1. `src/lib/permissions.ts` — `ACTIONS` and `PERMISSION_MATRIX`.
-2. `src/lib/role-metadata.ts` — label, description, and default route.
+2. `src/lib/role-metadata.ts` — default route (before v67 also label and
+   description).
 3. Root `roles.json` — platform registration records.
 
 `role_key` must exactly equal the matrix/metadata key and satisfy
@@ -362,13 +363,18 @@ Keep every business role aligned across:
 hyphens, uppercase, leading/trailing underscores, and double underscores are
 invalid and cause platform import registration to fail.
 
-Each entry also needs a non-empty `name`. The platform reads only `role_key`
-(or the legacy `key`), `name` and `description`; it ignores `display_name` and
-`label`, and one entry without `name` rejects the whole file
-(`roles[i].name is required`). The App is still imported, but none of its
-roles is linked. When aligning, move a `display_name` or `label` value into
-`name` and delete the old field; if neither exists, use the role's label in
-the App's `ROLE_METADATA`, and ask the user when that is missing too. Editing
+From v67 each entry has `default_locale` and `role_name_i18n` with a
+non-empty name in every `[i18n]` language; `role_description_i18n` is
+optional but, once filled, covers the same languages, and there is no single
+`name` (format: the target's `docs/role-registration.md`). Before v67 each
+entry needs a non-empty `name`: the platform reads only `role_key` (or the
+legacy `key`), `name` and `description`, and one entry without `name` rejects
+the whole file (`roles[i].name is required`): the App is still imported, but
+none of its roles is linked. Either way the platform ignores `display_name`
+and `label`. When aligning, move a `display_name`, `label` or old `name` value
+into the target's format and delete the old field; if none exists, use the
+role's label in the App's `ROLE_METADATA`, and ask the user when that is
+missing too. Editing
 the file does not register roles: if they were not linked on import, call
 `sync_business_roles` after alignment and follow its confirmation below.
 
@@ -469,15 +475,33 @@ inspect actual affected layouts rather than treating heuristics as hard failures
 
 Keep App identity centralized in `src/lib/app-chrome.ts`:
 
-- Set `APP_NAME` to the real business App name.
-- Set `APP_DEFAULT_LOCALE` to the product language with the name; keep
-  `APP_SUPPORTED_LOCALES` unless the product asks for other languages, and
-  `APP_FOLLOW_PLATFORM_LANGUAGE` switches following the platform language
-  (v45). Write UI copy as the target's `AGENTS.md` ("App Identity and Product
+- Keep the App name on the platform, one per declared language: set and
+  rename it with `update_app_info({ name_i18n })`, a name for every
+  `supportedLocales` language (descriptions the same way with
+  `description_i18n`). From v70 the deployed App shows the name for the
+  current language from the `meta.json` the platform writes on publish and
+  export (`useAppName()`); Builder Preview and local runs have no `meta.json`
+  and show `APP_NAME`, so set `APP_NAME` to the name in `defaultLocale`.
+- Declare the App's languages once in `artifact.toml` `[i18n]` (v67):
+  `supportedLocales` and `defaultLocale`, language-REGION tags such as `en-US`
+  and `zh-CN`. `src/lib/app-chrome.ts` reads them as `APP_SUPPORTED_LOCALES` /
+  `APP_DEFAULT_LOCALE`; never declare languages anywhere else. The App always
+  follows the platform language; there is no switch.
+- Take the languages from the App, not from the scaffold's default English:
+  `defaultLocale` is the language of the App's existing name and copy, and
+  `supportedLocales` covers it, the other languages its copy already has and
+  any the user asks for. An existing `APP_SUPPORTED_LOCALES` /
+  `APP_DEFAULT_LOCALE` is only a hint, because older scaffolds shipped
+  `en` + `zh-CN` with English first. When the user has not named the
+  languages, ask which to support and which one comes first before writing
+  `[i18n]`, with a suggestion from that evidence (for example `zh-CN` first
+  plus `en-US` for a Chinese App).
+- Write UI copy as the target's `AGENTS.md` ("App Identity and Product
   Copy") and `docs/ui-rules.md` ("Product copy and language") describe:
-  `defineCopy` tables in every supported locale, read with `useCopy` /
-  `useUiText`. `APP_NAME`, navigation and role labels stay in
-  `APP_DEFAULT_LOCALE`.
+  `defineCopy` tables with a column for every declared language, read with
+  `useCopy` / `useUiText`. Navigation labels follow the current locale (v61),
+  role names come from `roles.json` in the current locale (v67), and the App
+  name follows it too (v70).
 - Replace placeholder product and shell copy.
 - Preserve an existing valid brand during alignment; do not rebrand merely
   because the upstream placeholder changed.
