@@ -13,7 +13,7 @@ Compared on 2026-11-24 in `FREEZONEX/Tier0-App-Scaffold`:
 - Old `main`: `822dfabf2469bc4d64f6d46f44e79b650fe3ab03`, marker
   `{ "version": 7, "ref": "3a96b2b" }`.
 - Cloud `main`:
-  `cb5a85e709cecd50b179919351a5c7a5563be29a` (`feature/app-i18n-name` until it merges), marker
+  `18d1e8b426b5413f0216ebd191a5d9ad2ce387b4`, marker
   `{ "version": 70, "ref": "185077d" }`; runtime deployment not verified.
 
 | Surface | Old main / v7 | Cloud / v70 | Migration consequence |
@@ -546,8 +546,8 @@ this section; install only the v70 SDK. Bring these over together:
   send each role's name in every declared language. Verify with
   `npm run build`, which lists every incomplete copy table and role, then view
   the App in each declared language: no page may mix languages.
-- App name per language (v70): take `#app-name` (its `imports` entry in
-  `package.json`, `scripts/app-name.mjs`, `scripts/app-name-node.mjs`,
+- App name per language (v70, scaffold PR #197): take `#app-name` (its
+  `imports` entry in `package.json`, `scripts/app-name.mjs`, `scripts/app-name-node.mjs`,
   `src/lib/app-name.d.ts`, and `appName()` in `vite.config.ts` and
   `gallery/vite.config.ts` when present), `appNameFor` / `useAppName()` in
   `src/lib/app-chrome.ts`, the tab-title switch in `src/lib/locale.tsx`, the

@@ -4,8 +4,8 @@
 
 `https://github.com/FREEZONEX/Tier0-App-Scaffold.git`, branch `main`
 (Tier0 cloud; the cloud branch merged into it in scaffold PR #162).
-Inspected on 2026-12-22 at `cb5a85e709cecd50b179919351a5c7a5563be29a`
-(branch `feature/app-i18n-name`). Its `package.json.tier0Scaffold` is
+Inspected on 2026-12-23 at `18d1e8b426b5413f0216ebd191a5d9ad2ce387b4`
+(scaffold PR #197). Its `package.json.tier0Scaffold` is
 `{ "version": 70, "ref": "185077d" }`. Since v30 (`5d1fc93`), v32 accepts
 only employee visitors and removes `src/lib/webhooks.ts`, v33 requires a
 non-empty `name` for every `roles.json` role, v34 adds `server-url.mjs` for
@@ -169,7 +169,8 @@ the current language: `#app-name` (`scripts/app-name.mjs` as a Vite plugin,
 `name_i18n[current locale]`, then `name_i18n[defaultLocale]`, then `name`,
 then `APP_NAME` for the Shell, layout titles and browser tab. The App's Git
 has no `meta.json`, so Builder Preview and local runs show `APP_NAME`, the
-default-language name; renames go through `update_app_info` `name_i18n`.
+default-language name; renames go through `update_app_info` `name_i18n`
+(scaffold PR #197).
 v31 was an intermediate stamp inside the v32 change and never landed
 separately.
 
